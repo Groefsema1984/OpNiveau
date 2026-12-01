@@ -20,14 +20,39 @@
   <section id="inlog" class="kaart verborgen">
     <h1 id="inlogKop">Inloggen</h1>
     <div id="aanmeldUitleg" class="verborgen">
-      <p>Aanmelden duurt een paar minuten en gaat zo:</p>
-      <ol class="uitleg-inlog">
-        <li>Vul hieronder uw e-mailadres in.</li>
-        <li>U krijgt binnen een minuut een mail van Op Niveau met een code van 6 cijfers. Typ die code hier in. Uw account is dan gemaakt; een wachtwoord is niet nodig.</li>
-        <li>Voeg uw kind toe en start de gratis proefweek.</li>
-        <li>Koppel de iPad of laptop van uw kind met een koppelcode.</li>
-      </ol>
-      <p id="gekozen" class="klein zacht"></p>
+      <p class="zacht">Eerst 7 dagen gratis. Kies hieronder wat u wilt; u ziet meteen wat het kost.</p>
+      <form id="kiezer">
+        <h2 class="stapkop"><b>1</b> Kies een programma</h2>
+        <div class="grid pakketten">
+          <label class="pakket app-r"><input type="radio" name="kPakket" value="rekenen"><span><b>Alleen Rekenen</b><span class="prijs" data-prijs="rekenen"></span><span class="zacht klein">Rekenen op Niveau</span></span></label>
+          <label class="pakket app-t"><input type="radio" name="kPakket" value="taal"><span><b>Alleen Taal</b><span class="prijs" data-prijs="taal"></span><span class="zacht klein">Taal op Niveau</span></span></label>
+          <label class="pakket app-rt"><input type="radio" name="kPakket" value="combi" checked><span><b>Rekenen + Taal</b> <span class="status ok">voordeligst</span><span class="prijs" data-prijs="combi"></span><span class="zacht klein">Beide programma's</span></span></label>
+        </div>
+        <h2 class="stapkop mt2"><b>2</b> Per maand of per jaar</h2>
+        <div class="schakel" role="radiogroup" aria-label="Betalen">
+          <label><input type="radio" name="kPlan" value="maand" checked><span>Per maand</span></label>
+          <label><input type="radio" name="kPlan" value="jaar"><span>Per jaar</span></label>
+        </div>
+        <p class="zacht klein" id="planUitleg"></p>
+        <h2 class="stapkop mt2"><b>3</b> Hoeveel kinderen?</h2>
+        <div class="schakel" role="radiogroup" aria-label="Aantal kinderen">
+          <label><input type="radio" name="kN" value="1" checked><span>1</span></label>
+          <label><input type="radio" name="kN" value="2"><span>2</span></label>
+          <label><input type="radio" name="kN" value="3"><span>3</span></label>
+          <label><input type="radio" name="kN" value="4"><span>4</span></label>
+        </div>
+        <p class="zacht klein">Gezinskorting: het tweede kind krijgt 40% korting, het derde 50% en het vierde 60%.</p>
+        <div class="totaal overzicht" aria-live="polite">
+          <h3 class="m0">Uw keuze</h3>
+          <p class="m0" id="keuzeTekst"></p>
+          <div id="opbouw"></div>
+          <div class="rij"><span class="ruimte"><b>Eerste 7 dagen</b></span><b>gratis</b></div>
+          <div class="rij"><span class="ruimte"><b>Daarna</b></span><span class="prijs" id="totaal"></span></div>
+        </div>
+      </form>
+      <h2 class="stapkop mt2"><b>4</b> Uw e-mailadres</h2>
+      <p class="zacht klein">Uw keuze wordt gekoppeld aan dit e-mailadres. U krijgt een mail met een code van 6 cijfers; een wachtwoord is niet nodig.</p>
+      <p id="gekozen" class="verborgen"></p>
     </div>
     <p id="inlogUitleg" class="zacht">Vul uw e-mailadres in. U krijgt een mail met een code van 6 cijfers; daarmee logt u in. Een wachtwoord is niet nodig.</p>
     <form id="fMail"><label class="label" for="email">E-mailadres</label>
@@ -37,7 +62,16 @@
       <label class="label" for="otp">Code uit de mail</label>
       <input type="text" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required>
       <p class="rij mt"><button class="knop" type="submit">Verder</button><button class="knop zacht" type="button" id="anderMail">Opnieuw of ander e-mailadres</button></p>
-      <p class="klein zacht">Geen mail gekregen? Kijk ook bij spam of ongewenste mail. De mail komt van noreply@taalenrekenenopniveau.nl. De code werkt een uur.</p></form>
+      <p class="klein zacht">Geen mail gekregen? Kijk ook bij spam of ongewenste e-mail. Bij Hotmail of Outlook staat hij soms onder Overige of Ongewenste e-mail. De mail komt van noreply@taalenrekenenopniveau.nl en de code werkt een uur. Na een minuut kunt u een nieuwe code vragen.</p></form>
+    <div id="aanmeldVervolg" class="verborgen mt">
+      <h3>Zo gaat het verder</h3>
+      <ol class="uitleg-inlog">
+        <li>Typ de code uit de mail in. Uw account is dan gemaakt.</li>
+        <li>Voeg uw kind toe met een voornaam of bijnaam en de groep of klas.</li>
+        <li>Start de gratis proefweek. U bevestigt eenmalig uw bankrekening met €0,01 via iDEAL. Zegt u in de eerste week op, dan betaalt u niets.</li>
+        <li>Koppel de iPad, Chromebook of laptop van uw kind met een koppelcode.</li>
+      </ol>
+    </div>
     <p class="klein zacht mt" id="wissel"></p>
   </section>
 
@@ -85,5 +119,6 @@
 <script src="js/gedeeld.js"></script>
 <script src="js/tarieven.js"></script>
 <script src="js/portaal.js"></script>
+<script src="js/prijzen.js"></script>
 </body>
 </html>

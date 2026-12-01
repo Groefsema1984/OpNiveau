@@ -13,6 +13,7 @@ const KEUZE = (() => {
   try { Object.assign(k, JSON.parse(sessionStorage.getItem('opniveau-keuze') || '{}')); } catch (e) {}
   if (PAKKET[q.get('pakket')]) k.pakket = q.get('pakket');
   if (PER[q.get('plan')]) k.plan = q.get('plan');
+  if (/^[1-4]$/.test(q.get('n') || '')) k.n = +q.get('n');
   try { sessionStorage.setItem('opniveau-keuze', JSON.stringify(k)); } catch (e) {}
   return k;
 })();
@@ -197,7 +198,7 @@ async function verwijder() {
   $('#kGroep').innerHTML = '<option value="">Kies…</option>' + GROEPEN.map(g => `<option>${g}</option>`).join('');
   const aanmelden = new URLSearchParams(location.search).has('aanmelden');
   $('#inlogKop').textContent = aanmelden ? 'Aanmelden' : 'Inloggen';
-  toon('#aanmeldUitleg', aanmelden); toon('#inlogUitleg', !aanmelden);
+  toon('#aanmeldUitleg', aanmelden); toon('#aanmeldVervolg', aanmelden); toon('#inlogUitleg', !aanmelden);
   if (KEUZE.pakket) $('#gekozen').textContent = `Uw keuze: ${PAKKET[KEUZE.pakket].naam}, ${PER[KEUZE.plan || 'maand']}. U kunt dit straks nog wijzigen.`;
   $('#wissel').innerHTML = aanmelden ? 'Heeft u al een account? <a href="account.html">Inloggen</a>' : 'Nog geen account? <a href="account.html?aanmelden=1">Aanmelden</a> (eerst 7 dagen gratis)';
   inlogFormulier(laad);
