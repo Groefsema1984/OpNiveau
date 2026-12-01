@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Beheer</title>
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<header class="top"><a class="merk" href="./"><i></i>Beheer</a><nav><button class="knop klein zacht verborgen" id="uitlog">Uitloggen</button></nav></header>
+<main class="wrap">
+  <div id="nietLive" class="kaart verborgen"><p>Nog niet ingesteld (config.js).</p></div>
+  <section id="inlog" class="kaart smal verborgen">
+    <h1>Beheer</h1>
+    <form id="fMail"><label class="label" for="email">E-mailadres</label><input type="email" id="email" autocomplete="email" required>
+      <p class="rij mt"><button class="knop" type="submit">Stuur inlogcode</button></p></form>
+    <form id="fCode" class="verborgen"><p>Code gestuurd naar <b id="naarMail"></b>.</p><label class="label" for="otp">Code uit de mail</label>
+      <input type="text" id="otp" inputmode="numeric" autocomplete="one-time-code" required>
+      <p class="rij mt"><button class="knop" type="submit">Verder</button><button class="knop zacht" type="button" id="anderMail">Ander adres</button></p></form>
+  </section>
+  <section id="mfa" class="kaart smal verborgen">
+    <h2>Tweestapsverificatie</h2>
+    <div id="mfaNieuw" class="verborgen"><p>Scan deze QR-code met een authenticator-app (bijv. Microsoft Authenticator, Google Authenticator of 1Password). Dit hoeft maar één keer.</p>
+      <p><img id="mfaQr" alt="QR-code voor tweestapsverificatie" width="200" height="200"></p><p class="klein zacht">Lukt scannen niet? Sleutel: <code id="mfaGeheim"></code></p></div>
+    <form id="fMfa"><label class="label" for="mfaCode">Code uit de authenticator-app</label><input type="text" id="mfaCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+      <p class="mt"><button class="knop" type="submit">Bevestigen</button></p></form>
+  </section>
+  <section id="dash" class="verborgen">
+    <h1>Overzicht</h1>
+    <div class="grid" id="cijfers"></div>
+    <div class="kaart"><h2>Gezinnen</h2><div class="tabel"><table id="ouders"></table></div></div>
+    <div class="kaart"><h2>Logboek</h2><div class="tabel"><table id="log"></table></div></div>
+    <p class="klein zacht">Betalingen, terugbetalingen en incasso's beheert u in het Mollie-dashboard. Elke keer dat dit overzicht wordt geopend, komt dat in het logboek.</p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="vendor/supabase-2.49.4.js"></script>
+<script src="js/gedeeld.js"></script>
+<script src="js/beheer.js"></script>
+</body>
+</html>

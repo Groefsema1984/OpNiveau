@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Ouderportaal</title>
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<header class="top"><a class="merk" href="./"><i></i>Taal en Rekenen op Niveau</a>
+  <nav><a href="./">Home</a><button class="knop klein zacht verborgen" id="uitlog">Uitloggen</button></nav></header>
+
+<main class="wrap smal">
+  <div id="nietLive" class="kaart verborgen"><h2>Binnenkort beschikbaar</h2><p>Het ouderportaal is nog niet open. Kom snel terug.</p></div>
+
+  <!-- inloggen met een code per e-mail (geen wachtwoord) -->
+  <section id="inlog" class="kaart verborgen">
+    <h1>Ouderportaal</h1>
+    <p class="zacht">Log in of maak een account met uw e-mailadres. U krijgt een code van 6 cijfers per mail.</p>
+    <form id="fMail"><label class="label" for="email">E-mailadres</label>
+      <input type="email" id="email" autocomplete="email" required maxlength="200">
+      <p class="rij mt"><button class="knop" type="submit">Stuur mij een inlogcode</button></p></form>
+    <form id="fCode" class="verborgen"><p>We hebben een code gestuurd naar <b id="naarMail"></b>. Kijk ook in uw spam.</p>
+      <label class="label" for="otp">Inlogcode</label>
+      <input type="text" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required>
+      <p class="rij mt"><button class="knop" type="submit">Inloggen</button><button class="knop zacht" type="button" id="anderMail">Ander e-mailadres</button></p></form>
+  </section>
+
+  <section id="portaal" class="verborgen">
+    <h1>Welkom</h1>
+    <p class="zacht" id="wieBen"></p>
+
+    <div class="kaart" id="abonnement"></div>
+
+    <div class="kaart">
+      <div class="rij"><h2 class="ruimte m0">Kinderen</h2><button class="knop klein" id="kindNieuwKnop">Kind toevoegen</button></div>
+      <form id="fKind" class="verborgen"><label class="label" for="kNaam">Voornaam of bijnaam</label>
+        <input type="text" id="kNaam" maxlength="30" required autocomplete="off">
+        <label class="label" for="kGroep">Groep of klas</label><select id="kGroep" required></select>
+        <p class="klein zacht">Gebruik geen achternaam. Het programma heeft alleen een naam nodig om uw kind aan te spreken.</p>
+        <p class="rij"><button class="knop" type="submit">Opslaan</button><button class="knop zacht" type="button" id="kindAnnuleer">Annuleren</button></p></form>
+      <div id="kinderen"></div>
+    </div>
+
+    <div class="kaart" id="koppelKaart" hidden>
+      <h2>Koppelcode voor <span id="kpNaam"></span></h2>
+      <p>Open <b id="kpApp"></b> op de iPad of laptop van uw kind en kies <b>"Thuis met ouderaccount"</b>. Vul deze code in:</p>
+      <div class="code" id="kpCode"></div>
+      <p class="klein zacht">Of open deze link op het apparaat van uw kind: <a id="kpLink" href="#" rel="noopener"></a></p>
+      <p class="klein zacht">De code werkt één keer en is 15 minuten geldig.</p>
+      <p class="rij"><button class="knop zacht klein" id="kpKopieer">Link kopiëren</button><button class="knop zacht klein" id="kpSluit">Sluiten</button></p>
+    </div>
+
+    <div class="kaart">
+      <h2>Uw gegevens</h2>
+      <p class="rij"><button class="knop zacht klein" id="export">Download al mijn gegevens</button>
+        <a class="knop zacht klein" href="privacy.html">Privacyverklaring</a></p>
+      <details><summary>Account verwijderen</summary>
+        <p>Hiermee stopt het abonnement direct en worden uw account, uw kinderen en alle voortgang definitief gewist. Betalingsgegevens bewaren we 7 jaar zonder koppeling aan u, omdat de wet dat verplicht.</p>
+        <label class="label" for="bevestig">Typ VERWIJDER om te bevestigen</label><input type="text" id="bevestig" autocomplete="off">
+        <p><button class="knop gevaar klein" id="verwijder">Account definitief verwijderen</button></p></details>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Op Niveau · <a href="privacy.html">Privacy</a> · <a href="voorwaarden.html">Voorwaarden</a></footer>
+<script src="config.js"></script>
+<script src="vendor/supabase-2.49.4.js"></script>
+<script src="js/gedeeld.js"></script>
+<script src="js/portaal.js"></script>
+</body>
+</html>
