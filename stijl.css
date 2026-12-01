@@ -55,3 +55,39 @@ footer{margin:48px 0 0;padding:24px 16px;border-top:1px solid var(--lijn);color:
 .app-r{border-top:5px solid var(--oranje)} .app-t{border-top:5px solid var(--taal)}
 @media (max-width:560px){header.top nav{gap:10px;font-size:15px}.kaart{padding:16px}}
 .m0{margin:0}.mt{margin-top:14px}
+/* basissite: filmpje, schermafdrukken, prijzen */
+.eyebrow{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--knop);margin:0 0 8px}
+.held.kort{padding:32px 0 8px}
+.film video{width:100%;border-radius:12px;display:block;background:#000;aspect-ratio:16/9}
+.twee{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.schermen{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.schermen figure{margin:0;background:var(--kaart);border:1px solid var(--lijn);border-radius:16px;overflow:hidden}
+.schermen img{width:100%;height:auto;display:block;border-bottom:1px solid var(--lijn)}
+.schermen figcaption{padding:14px 16px;font-size:15px}
+header.top nav a[aria-current]{color:var(--knop)}
+.app-rt{border-top:5px solid;border-image:linear-gradient(90deg,var(--oranje) 50%,var(--taal) 50%) 1}
+.pakketten{margin:8px 0}
+.pakket{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--lijn);border-radius:14px;padding:16px;cursor:pointer;background:var(--bg)}
+.pakket>span{display:flex;flex-direction:column;gap:4px}
+.pakket input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--knop)}
+.pakket:has(input:checked){border-color:var(--knop);box-shadow:0 0 0 1px var(--knop)}
+.pakket .prijs{font-size:26px}
+.mt2{margin-top:26px}
+.schakel{display:inline-flex;flex-wrap:wrap;gap:6px;background:var(--bg);border:1px solid var(--lijn);border-radius:12px;padding:4px}
+.schakel label{cursor:pointer}
+.schakel input{position:absolute;opacity:0;pointer-events:none}
+.schakel span{display:block;padding:9px 18px;border-radius:9px;font-weight:700;min-width:48px;text-align:center}
+.schakel input:checked+span{background:var(--knop);color:#fff}
+.schakel input:focus-visible+span{outline:2px solid var(--knop);outline-offset:2px}
+.totaal{margin-top:20px;padding:16px;border-radius:12px;background:color-mix(in srgb,var(--oranje) 10%,transparent)}
+.totaal .rij{padding:3px 0}
+/* ouderportaal: stappen */
+.stapper{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.stapper li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid var(--lijn)}
+.stapper li b.nr{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--lijn);font-size:14px}
+.stapper li.klaar b.nr{background:var(--groen);color:#fff}
+.stapper li.nu{border-color:var(--knop);box-shadow:0 0 0 1px var(--knop)}
+.stapper li.nu b.nr{background:var(--knop);color:#fff}
+.uitleg-inlog{margin:0 0 6px;padding-left:20px}
+header.top nav a.knop{color:#fff}
+@media (max-width:560px){header.top{flex-wrap:wrap;row-gap:8px}header.top nav{margin-left:0;width:100%;justify-content:space-between;gap:8px}}

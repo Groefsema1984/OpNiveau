@@ -5,8 +5,17 @@ const GROEPEN = ['groep 3', 'groep 4', 'groep 5', 'groep 6', 'groep 7', 'groep 8
   'klas 1 vwo', 'klas 2 vwo', 'klas 3 vwo', 'klas 4 vwo', 'klas 5 vwo', 'klas 6 vwo'];
 const APPNAAM = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau' };
 const PAKKET = { combi: { naam: 'Rekenen + Taal', apps: ['rekenen', 'taal'] }, rekenen: { naam: 'Alleen Rekenen', apps: ['rekenen'] }, taal: { naam: 'Alleen Taal', apps: ['taal'] } };
-const prijs = (p, pakket, plan) => euro(p.pakketten[pakket][plan]) + (plan === 'jaar' ? ' per jaar' : ' per maand');
+const PER = { maand: 'per maand', jaar: 'per jaar' };
 let ST = null, KIND_BEWERK = null;
+// de keuze van de prijzenpagina (pakket en termijn) onthouden we tot het aanmelden klaar is
+const KEUZE = (() => {
+  const q = new URLSearchParams(location.search), k = {};
+  try { Object.assign(k, JSON.parse(sessionStorage.getItem('opniveau-keuze') || '{}')); } catch (e) {}
+  if (PAKKET[q.get('pakket')]) k.pakket = q.get('pakket');
+  if (PER[q.get('plan')]) k.plan = q.get('plan');
+  try { sessionStorage.setItem('opniveau-keuze', JSON.stringify(k)); } catch (e) {}
+  return k;
+})();
 
 async function laad() {
   const { data } = await sb.auth.getSession();
@@ -22,44 +31,68 @@ async function laad() {
     ]);
     for (const r of [kin, vg, ap]) if (r.error) throw r.error;
     ST = { st, kinderen: kin.data, voortgang: vg.data, apparaten: ap.data };
-    tekenAbonnement(); tekenKinderen();
+    tekenStappen(); tekenAbonnement(); tekenKinderen();
   } catch (e) { melding(e.message, true); }
+}
+
+// ---------- wat moet de ouder nog doen? ----------
+function tekenStappen() {
+  const { st, kinderen, apparaten } = ST, ab = st.abonnement;
+  const loopt = ab && ['proef', 'actief', 'achterstand', 'opgezegd'].includes(ab.status) && st.toegang.ok;
+  const stappen = [
+    ['Account gemaakt', true, 'U bent ingelogd.'],
+    ['Kind toevoegen', kinderen.length > 0, 'Klik bij "Kinderen" op "Kind toevoegen". Alleen een voornaam of bijnaam en de groep of klas.'],
+    ['Gratis proefweek starten', !!loopt, 'Kies bij "Abonnement" een pakket en start de proefweek. U betaalt eenmalig €0,01 met iDEAL.'],
+    ['Apparaat van uw kind koppelen', apparaten.length > 0, 'Klik bij uw kind op "Koppel apparaat" en typ de code in op de iPad of laptop van uw kind.'],
+  ];
+  const nu = stappen.findIndex(s => !s[1]);
+  toon('#stappen', nu >= 0);
+  $('#stapLijst').innerHTML = stappen.map(([t, klaar, uitleg], i) =>
+    `<li class="${klaar ? 'klaar' : i === nu ? 'nu' : ''}"><b class="nr">${klaar ? '✓' : i + 1}</b><span><b>${t}</b>${i === nu ? `<br><span class="klein zacht">${uitleg}</span>` : ''}</span></li>`).join('');
 }
 
 // ---------- abonnement ----------
 const STATUS = {
-  proef: ['Proefperiode', 'ok'], actief: ['Actief', 'ok'], achterstand: ['Betaling mislukt', 'let'],
+  proef: ['Gratis proefweek', 'ok'], actief: ['Actief', 'ok'], achterstand: ['Betaling mislukt', 'let'],
   opgezegd: ['Opgezegd', 'let'], beeindigd: ['Gestopt', 'uit'], wacht_op_betaling: ['Wacht op betaling', 'let'],
 };
+const kinderTekst = n => n === 1 ? '1 kind' : n + ' kinderen';
 function tekenAbonnement() {
-  const { st } = ST, ab = st.abonnement, el = $('#abonnement'), p = st.prijzen;
+  const { st } = ST, ab = st.abonnement, el = $('#abonnement'), p = st.prijzen, n = Math.max(1, ST.kinderen.length);
   const loopt = ab && ['proef', 'actief', 'achterstand'].includes(ab.status) && st.toegang.ok;
   let h = '<h2>Abonnement</h2>';
   if (ab && ab.status !== 'beeindigd') {
     const [t, k] = STATUS[ab.status] || [ab.status, ''];
-    const pk = PAKKET[ab.pakket] ? ab.pakket : 'combi';
-    h += `<p class="rij"><span class="status ${k}">${esc(t)}</span><span><b>${PAKKET[pk].naam}</b> · ${prijs(p, pk, ab.plan)}</span></p>`;
-    if (ab.status === 'proef') h += `<p>Uw proef loopt tot en met <b>${datum(ab.proef_eind)}</b>. Daarna wordt ${prijs(p, pk, ab.plan)} automatisch afgeschreven. Zegt u voor die datum op, dan betaalt u niets meer.</p>`;
-    if (ab.status === 'actief') h += `<p>Betaald tot ${datum(ab.betaald_tot)}. Daarna wordt automatisch verlengd.</p>`;
+    const pk = PAKKET[ab.pakket] ? ab.pakket : 'combi', per = PER[ab.plan] || '';
+    const bedrag = ab.bedrag ? euro(ab.bedrag) : euroC(gezinsprijs(pk, ab.plan, n, p.pakketten ? p : TARIEVEN).totaal);
+    h += `<p class="rij"><span class="status ${k}">${esc(t)}</span><span><b>${PAKKET[pk].naam}</b> · ${bedrag} ${per} voor ${kinderTekst(ST.kinderen.length || 1)}</span></p>`;
+    if (ab.status === 'proef') h += `<p>Uw gratis proefweek loopt tot en met <b>${datum(ab.proef_eind)}</b>. Daarna wordt ${bedrag} ${per} automatisch afgeschreven. Zegt u voor die datum op, dan betaalt u niets.</p>`;
+    if (ab.status === 'actief') h += `<p>Betaald tot ${datum(ab.betaald_tot)}. Daarna wordt het automatisch verlengd.</p>`;
     if (ab.status === 'achterstand') h += st.toegang.ok
       ? `<p><b>De laatste betaling is niet gelukt.</b> Uw kinderen kunnen nog oefenen tot en met ${datum(st.toegang.tot - 864e5)}. Betaal hieronder met iDEAL om door te gaan.</p>`
       : '<p><b>De laatste betaling is niet gelukt</b>, daarom is het oefenen gepauzeerd. De voortgang van uw kinderen is bewaard. Betaal hieronder met iDEAL en ze kunnen direct verder.</p>';
     if (ab.status === 'opgezegd') h += st.toegang.ok ? `<p>U heeft opgezegd. Uw kinderen kunnen oefenen tot en met ${datum(ab.betaald_tot)}.</p>` : '<p>Uw abonnement is gestopt.</p>';
     if (ab.status === 'wacht_op_betaling') h += '<p>We wachten op de bevestiging van uw betaling. Dit duurt meestal een paar seconden. <button class="knop zacht klein" id="vernieuw">Vernieuwen</button></p>';
-    if (loopt) h += '<details><summary>Abonnement opzeggen</summary><p>U houdt toegang tot het einde van de periode die u al betaald heeft. Daarna wordt er niets meer afgeschreven.</p><p><button class="knop zacht klein" id="opzeggen">Abonnement opzeggen</button></p></details>';
+    if (loopt) h += `<p class="klein zacht">Voegt u een kind toe of haalt u er een weg, dan past het bedrag zich aan vanaf de volgende afschrijving (2e kind 40% korting, 3e 50%, 4e 60%).</p>`;
+    if (loopt) h += `<details><summary>Abonnement opzeggen</summary><p>${ab.plan === 'jaar'
+      ? 'U kunt altijd opzeggen. Het jaar wordt dan niet verlengd. Het jaarbedrag wordt niet terugbetaald; uw kinderen houden toegang tot het einde van het betaalde jaar.'
+      : 'U houdt toegang tot het einde van de periode die u al betaald heeft. Daarna wordt er niets meer afgeschreven.'}</p><p><button class="knop zacht klein" id="opzeggen">Abonnement opzeggen</button></p></details>`;
   }
   if (!loopt || ab.status === 'achterstand') {
-    const proef = st.proefMogelijk;
-    h += `<p>${proef ? `Probeer het <b>${p.proef.dagen} dagen voor ${euro(p.proef.bedrag)}</b>. Kies wat u daarna wilt:` : 'Kies uw abonnement:'}</p>
-      <p class="label">Pakket</p>
-      ${Object.entries(PAKKET).map(([id, x], i) => `<label class="vink"><input type="radio" name="pakket" value="${id}" ${i ? '' : 'checked'}> <span><b>${x.naam}</b>: ${prijs(p, id, 'maand')} of ${prijs(p, id, 'jaar')}${id === 'combi' ? ' <span class="status ok">voordeligst</span>' : ''}</span></label>`).join('')}
+    const proef = st.proefMogelijk, geenKind = !ST.kinderen.length;
+    const kPakket = (ab && ab.status === 'achterstand' && ab.pakket) || KEUZE.pakket || 'combi', kPlan = (ab && ab.status === 'achterstand' && ab.plan) || KEUZE.plan || 'maand';
+    const prijsVan = (id, plan) => euroC(gezinsprijs(id, plan, n, p).totaal);
+    h += `<p>${proef ? `<b>Probeer het ${p.proef.dagen} dagen gratis.</b> Kies wat er daarna gebeurt:` : 'Kies uw abonnement:'}</p>
+      ${geenKind ? '<p class="concept">Voeg eerst hieronder bij "Kinderen" uw kind toe. Daarna kunt u starten.</p>' : ''}
+      <p class="label">Pakket <span class="zacht klein">(prijs voor ${kinderTekst(n)}${n > 1 ? ', met gezinskorting' : ''})</span></p>
+      ${Object.entries(PAKKET).map(([id, x]) => `<label class="vink"><input type="radio" name="pakket" value="${id}" ${id === kPakket ? 'checked' : ''}> <span><b>${x.naam}</b>: ${prijsVan(id, 'maand')} per maand of ${prijsVan(id, 'jaar')} per jaar${id === 'combi' ? ' <span class="status ok">voordeligst</span>' : ''}</span></label>`).join('')}
       <p class="label">Betalen</p>
-      <label class="vink"><input type="radio" name="plan" value="maand" checked> <span><b>Per maand</b>, maandelijks opzegbaar</span></label>
-      <label class="vink"><input type="radio" name="plan" value="jaar"> <span><b>Per jaar</b> (voordeliger dan per maand)</span></label>
+      <label class="vink"><input type="radio" name="plan" value="maand" ${kPlan === 'maand' ? 'checked' : ''}> <span><b>Per maand</b>, elke maand opzegbaar</span></label>
+      <label class="vink"><input type="radio" name="plan" value="jaar" ${kPlan === 'jaar' ? 'checked' : ''}> <span><b>Per jaar</b>, voordeliger. Opzeggen kan altijd, maar het jaarbedrag wordt niet terugbetaald.</span></label>
       <label class="vink"><input type="checkbox" id="vAkkoord"> <span>Ik ga akkoord met de <a href="voorwaarden.html" target="_blank">algemene voorwaarden</a> en heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen.</span></label>
-      <label class="vink"><input type="checkbox" id="vDirect"> <span>Ik wil direct beginnen. Ik weet dat ik daardoor mijn herroepingsrecht verlies zodra de dienst geleverd is${proef ? ', en dat na de proef automatisch het gekozen bedrag wordt afgeschreven tot ik opzeg' : ''}.</span></label>
-      <p><button class="knop" id="startKnop">${proef ? 'Start proef: betaal ' + euro(p.proef.bedrag) + ' met iDEAL' : 'Betaal met iDEAL'}</button></p>
-      <p class="klein zacht">U betaalt via Mollie. Met deze iDEAL-betaling geeft u ook toestemming voor de automatische incasso van het abonnement.</p>`;
+      <label class="vink"><input type="checkbox" id="vDirect"> <span>Ik wil direct beginnen. Ik weet dat ik daardoor mijn herroepingsrecht verlies zodra de dienst geleverd is${proef ? ', en dat na de gratis proefweek automatisch het gekozen bedrag wordt afgeschreven tot ik opzeg' : ''}.</span></label>
+      <p><button class="knop" id="startKnop" ${geenKind ? 'disabled' : ''}>${proef ? `Start ${p.proef.dagen} dagen gratis` : 'Betaal met iDEAL'}</button></p>
+      <p class="klein zacht">${proef ? 'U gaat naar iDEAL en betaalt eenmalig €0,01. Daarmee bevestigt u uw bankrekening en geeft u toestemming voor de automatische incasso na de proefweek.' : 'U betaalt via Mollie met iDEAL. Daarmee geeft u ook toestemming voor de automatische incasso van de volgende periodes.'}</p>`;
   }
   el.innerHTML = h;
   const k = $('#startKnop'); if (k) k.onclick = start;
@@ -114,15 +147,16 @@ async function bewaarKind(e) {
   const rij = { naam: $('#kNaam').value.trim(), groep: $('#kGroep').value };
   if (!rij.naam || /[<>"&]/.test(rij.naam)) return melding('Vul een voornaam of bijnaam in (zonder tekens als < en >).', true);
   if (!GROEPEN.includes(rij.groep)) return melding('Kies de groep of klas.', true);
-  const r = KIND_BEWERK ? await sb.from('kinderen').update(rij).eq('id', KIND_BEWERK) : await sb.from('kinderen').insert(rij);
-  if (r.error) return melding(/4 kinderen/.test(r.error.message) ? 'U kunt hooguit 4 kinderen toevoegen.' : 'Opslaan lukte niet: ' + r.error.message, true);
+  try {
+    if (KIND_BEWERK) { const r = await sb.from('kinderen').update(rij).eq('id', KIND_BEWERK); if (r.error) throw r.error; }
+    else await functie('ouder', Object.assign({ actie: 'kind_toevoegen' }, rij));
+  } catch (err) { return melding('Opslaan lukte niet: ' + err.message, true); }
   toon('#fKind', false); await laad();
 }
 async function wisKind(id) {
   const k = ST.kinderen.find(x => x.id === id);
   if (!confirm(`${k.naam} en alle voortgang definitief verwijderen?`)) return;
-  const r = await sb.from('kinderen').delete().eq('id', id);
-  if (r.error) return melding(r.error.message, true);
+  try { await functie('ouder', { actie: 'kind_verwijderen', kind: id }); } catch (err) { return melding(err.message, true); }
   melding('Verwijderd.'); await laad();
 }
 async function koppel(kind, app) {
@@ -161,6 +195,11 @@ async function verwijder() {
 (async function () {
   if (!LIVE) { toon('#nietLive'); return; }
   $('#kGroep').innerHTML = '<option value="">Kies…</option>' + GROEPEN.map(g => `<option>${g}</option>`).join('');
+  const aanmelden = new URLSearchParams(location.search).has('aanmelden');
+  $('#inlogKop').textContent = aanmelden ? 'Aanmelden' : 'Inloggen';
+  toon('#aanmeldUitleg', aanmelden); toon('#inlogUitleg', !aanmelden);
+  if (KEUZE.pakket) $('#gekozen').textContent = `Uw keuze: ${PAKKET[KEUZE.pakket].naam}, ${PER[KEUZE.plan || 'maand']}. U kunt dit straks nog wijzigen.`;
+  $('#wissel').innerHTML = aanmelden ? 'Heeft u al een account? <a href="account.html">Inloggen</a>' : 'Nog geen account? <a href="account.html?aanmelden=1">Aanmelden</a> (eerst 7 dagen gratis)';
   inlogFormulier(laad);
   $('#uitlog').onclick = async () => { await sb.auth.signOut(); location.reload(); };
   $('#kindNieuwKnop').onclick = () => kindFormulier(null);
@@ -182,6 +221,6 @@ async function verwijder() {
   if (new URLSearchParams(location.search).get('betaling') === 'terug') {
     history.replaceState(null, '', 'account.html');
     for (let i = 0; i < 10 && ST && ST.st.abonnement && ST.st.abonnement.status === 'wacht_op_betaling'; i++) { await new Promise(r => setTimeout(r, 2000)); await laad(); }
-    if (ST && ST.st.toegang.ok) melding('Gelukt! Voeg nu uw kind toe en koppel het apparaat.');
+    if (ST && ST.st.toegang.ok) { melding('Gelukt! Koppel nu het apparaat van uw kind.'); try { sessionStorage.removeItem('opniveau-keuze'); } catch (e) {} }
   }
 })();

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Prijzen · Taal en Rekenen op Niveau</title>
+<meta name="description" content="Prijzen van Rekenen op Niveau en Taal op Niveau voor thuis. Eerst 7 dagen gratis, daarna per maand of per jaar, met gezinskorting.">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<header class="top"><a class="merk" href="./"><i></i>Taal en Rekenen op Niveau</a>
+  <nav><a href="./#hoe">Zo werkt het</a><a href="prijzen.html" aria-current="page">Prijzen</a><a href="account.html">Inloggen</a><a class="knop klein" href="account.html?aanmelden=1">Aanmelden</a></nav></header>
+
+<main class="wrap">
+<section class="held kort">
+  <h1>Prijzen</h1>
+  <p class="lead">Probeer het eerst <b>7 dagen gratis</b>. Bevalt het, dan loopt het daarna vanzelf door. Bevalt het niet, zeg dan op in de proefweek en u betaalt niets.</p>
+</section>
+
+<form id="kiezer" class="kaart">
+  <h2>1. Kies een programma</h2>
+  <div class="grid pakketten">
+    <label class="pakket app-r"><input type="radio" name="pakket" value="rekenen"><span><b>Alleen Rekenen</b><span class="prijs" data-prijs="rekenen"></span><span class="zacht klein">Rekenen op Niveau</span></span></label>
+    <label class="pakket app-t"><input type="radio" name="pakket" value="taal"><span><b>Alleen Taal</b><span class="prijs" data-prijs="taal"></span><span class="zacht klein">Taal op Niveau</span></span></label>
+    <label class="pakket app-rt"><input type="radio" name="pakket" value="combi" checked><span><b>Rekenen + Taal</b> <span class="status ok">voordeligst</span><span class="prijs" data-prijs="combi"></span><span class="zacht klein">Beide programma's</span></span></label>
+  </div>
+
+  <h2 class="mt2">2. Per maand of per jaar</h2>
+  <div class="schakel" role="radiogroup" aria-label="Betalen">
+    <label><input type="radio" name="plan" value="maand" checked><span>Per maand</span></label>
+    <label><input type="radio" name="plan" value="jaar"><span>Per jaar</span></label>
+  </div>
+  <p class="zacht klein" id="planUitleg"></p>
+
+  <h2 class="mt2">3. Hoeveel kinderen?</h2>
+  <div class="schakel" role="radiogroup" aria-label="Aantal kinderen">
+    <label><input type="radio" name="n" value="1" checked><span>1</span></label>
+    <label><input type="radio" name="n" value="2"><span>2</span></label>
+    <label><input type="radio" name="n" value="3"><span>3</span></label>
+    <label><input type="radio" name="n" value="4"><span>4</span></label>
+  </div>
+  <p class="zacht klein">Gezinskorting: het tweede kind krijgt 40% korting, het derde 50% en het vierde 60%.</p>
+
+  <div class="totaal" aria-live="polite">
+    <div id="opbouw"></div>
+    <div class="rij"><span class="ruimte"><b>Na de gratis proefweek</b></span><span class="prijs" id="totaal"></span></div>
+  </div>
+  <p class="rij mt"><a class="knop" id="aanmelden" href="account.html?aanmelden=1">Aanmelden: 7 dagen gratis</a></p>
+  <p class="zacht klein">Bij het aanmelden betaalt u eenmalig €0,01 met iDEAL. Zo weten wij dat de bankrekening van u is, en mag Mollie na de proefweek automatisch afschrijven. U ziet bij het aanmelden precies wat u gaat betalen.</p>
+</form>
+
+<section class="kaart">
+  <h2>Goed om te weten</h2>
+  <ul>
+    <li><b>7 dagen gratis.</b> Zegt u op in de proefweek, dan wordt er niets afgeschreven.</li>
+    <li><b>Per maand:</b> elke maand opzegbaar. U houdt toegang tot het einde van de maand die al betaald is.</li>
+    <li><b>Per jaar:</b> u betaalt in één keer voor een heel jaar en bent goedkoper uit. U kunt op elk moment opzeggen; dan wordt het jaar niet verlengd. <b>Het jaarbedrag wordt niet terugbetaald</b>, maar u houdt wel toegang tot het einde van het betaalde jaar.</li>
+    <li><b>Kind erbij of eraf?</b> Dat regelt u zelf in uw ouderportaal. Het nieuwe bedrag geldt vanaf de volgende afschrijving.</li>
+    <li>Betalen gaat via Mollie: de eerste keer met iDEAL, daarna automatisch via incasso. Alle prijzen zijn inclusief btw.</li>
+  </ul>
+</section>
+</main>
+<footer>© 2026 Op Niveau · <a href="privacy.html">Privacy</a> · <a href="voorwaarden.html">Voorwaarden</a></footer>
+<script src="js/tarieven.js"></script>
+<script src="js/prijzen.js"></script>
+</body>
+</html>

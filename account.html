@@ -6,34 +6,46 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>Ouderportaal</title>
+<title>Ouderportaal · Taal en Rekenen op Niveau</title>
 <link rel="stylesheet" href="stijl.css">
 </head>
 <body>
 <header class="top"><a class="merk" href="./"><i></i>Taal en Rekenen op Niveau</a>
-  <nav><a href="./">Home</a><button class="knop klein zacht verborgen" id="uitlog">Uitloggen</button></nav></header>
+  <nav><a href="./#hoe">Zo werkt het</a><a href="prijzen.html">Prijzen</a><button class="knop klein zacht verborgen" id="uitlog">Uitloggen</button></nav></header>
 
 <main class="wrap smal">
   <div id="nietLive" class="kaart verborgen"><h2>Binnenkort beschikbaar</h2><p>Het ouderportaal is nog niet open. Kom snel terug.</p></div>
 
-  <!-- inloggen met een code per e-mail (geen wachtwoord) -->
+  <!-- inloggen of aanmelden met een code per e-mail (geen wachtwoord) -->
   <section id="inlog" class="kaart verborgen">
-    <h1>Ouderportaal</h1>
-    <p class="zacht">Log in of maak een account met uw e-mailadres. U krijgt een code van 6 cijfers per mail.</p>
+    <h1 id="inlogKop">Inloggen</h1>
+    <div id="aanmeldUitleg" class="verborgen">
+      <p>Aanmelden duurt een paar minuten en gaat zo:</p>
+      <ol class="uitleg-inlog">
+        <li>Vul hieronder uw e-mailadres in.</li>
+        <li>U krijgt binnen een minuut een mail van Op Niveau met een code van 6 cijfers. Typ die code hier in. Uw account is dan gemaakt; een wachtwoord is niet nodig.</li>
+        <li>Voeg uw kind toe en start de gratis proefweek.</li>
+        <li>Koppel de iPad of laptop van uw kind met een koppelcode.</li>
+      </ol>
+      <p id="gekozen" class="klein zacht"></p>
+    </div>
+    <p id="inlogUitleg" class="zacht">Vul uw e-mailadres in. U krijgt een mail met een code van 6 cijfers; daarmee logt u in. Een wachtwoord is niet nodig.</p>
     <form id="fMail"><label class="label" for="email">E-mailadres</label>
       <input type="email" id="email" autocomplete="email" required maxlength="200">
-      <p class="rij mt"><button class="knop" type="submit">Stuur mij een inlogcode</button></p></form>
-    <form id="fCode" class="verborgen"><p>We hebben een code gestuurd naar <b id="naarMail"></b>. Kijk ook in uw spam.</p>
-      <label class="label" for="otp">Inlogcode</label>
+      <p class="rij mt"><button class="knop" type="submit" id="mailKnop">Stuur mij een code</button></p></form>
+    <form id="fCode" class="verborgen"><p>We hebben een mail gestuurd naar <b id="naarMail"></b>. Typ de code van 6 cijfers uit die mail hieronder in.</p>
+      <label class="label" for="otp">Code uit de mail</label>
       <input type="text" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required>
-      <p class="rij mt"><button class="knop" type="submit">Inloggen</button><button class="knop zacht" type="button" id="anderMail">Ander e-mailadres</button></p></form>
+      <p class="rij mt"><button class="knop" type="submit">Verder</button><button class="knop zacht" type="button" id="anderMail">Opnieuw of ander e-mailadres</button></p>
+      <p class="klein zacht">Geen mail gekregen? Kijk ook bij spam of ongewenste mail. De mail komt van noreply@taalenrekenenopniveau.nl. De code werkt een uur.</p></form>
+    <p class="klein zacht mt" id="wissel"></p>
   </section>
 
   <section id="portaal" class="verborgen">
     <h1>Welkom</h1>
     <p class="zacht" id="wieBen"></p>
 
-    <div class="kaart" id="abonnement"></div>
+    <div class="kaart verborgen" id="stappen"><h2>Zo gaat u verder</h2><ol class="stapper" id="stapLijst"></ol></div>
 
     <div class="kaart">
       <div class="rij"><h2 class="ruimte m0">Kinderen</h2><button class="knop klein" id="kindNieuwKnop">Kind toevoegen</button></div>
@@ -44,6 +56,8 @@
         <p class="rij"><button class="knop" type="submit">Opslaan</button><button class="knop zacht" type="button" id="kindAnnuleer">Annuleren</button></p></form>
       <div id="kinderen"></div>
     </div>
+
+    <div class="kaart" id="abonnement"></div>
 
     <div class="kaart" id="koppelKaart" hidden>
       <h2>Koppelcode voor <span id="kpNaam"></span></h2>
@@ -69,6 +83,7 @@
 <script src="config.js"></script>
 <script src="vendor/supabase-2.49.4.js"></script>
 <script src="js/gedeeld.js"></script>
+<script src="js/tarieven.js"></script>
 <script src="js/portaal.js"></script>
 </body>
 </html>
