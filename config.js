@@ -8,3 +8,10 @@ window.OPNIVEAU = {
     taal: 'https://taal-op-niveau.nl/',
   },
 };
+// Het portaal werkt alleen op https://taalenrekenenopniveau.nl (de server accepteert alleen dat adres).
+// Komt iemand binnen via http:// of www., dan sturen we hem meteen door.
+(function () {
+  const l = location;
+  if (/(^|\.)taalenrekenenopniveau\.nl$/.test(l.hostname) && (l.protocol !== 'https:' || l.hostname !== 'taalenrekenenopniveau.nl'))
+    l.replace('https://taalenrekenenopniveau.nl' + l.pathname + l.search + l.hash);
+})();
