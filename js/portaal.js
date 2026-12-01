@@ -73,7 +73,7 @@ function tekenAbonnement() {
       ? `<p><b>De laatste betaling is niet gelukt.</b> Uw kinderen kunnen nog oefenen tot en met ${datum(st.toegang.tot - 864e5)}. Betaal hieronder met iDEAL om door te gaan.</p>`
       : '<p><b>De laatste betaling is niet gelukt</b>, daarom is het oefenen gepauzeerd. De voortgang van uw kinderen is bewaard. Betaal hieronder met iDEAL en ze kunnen direct verder.</p>';
     if (ab.status === 'opgezegd') h += st.toegang.ok ? `<p>U heeft opgezegd. Uw kinderen kunnen oefenen tot en met ${datum(ab.betaald_tot)}.</p>` : '<p>Uw abonnement is gestopt.</p>';
-    if (ab.status === 'wacht_op_betaling') h += '<p>We wachten op de bevestiging van uw betaling. Dit duurt meestal een paar seconden. <button class="knop zacht klein" id="vernieuw">Vernieuwen</button></p>';
+    if (ab.status === 'wacht_op_betaling') h += '<p class="concept" aria-live="polite"><b>Even geduld, we controleren uw betaling.</b> Deze pagina werkt zichzelf bij zodra de betaling binnen is; dat duurt meestal een paar seconden. U hoeft niets te doen. <button class="knop zacht klein" id="vernieuw">Nu controleren</button></p>';
     if (loopt) h += `<p class="klein zacht">Voegt u een kind toe of haalt u er een weg, dan past het bedrag zich aan vanaf de volgende afschrijving (2e kind 40% korting, 3e 50%, 4e 60%).</p>`;
     if (loopt) h += `<details><summary>Abonnement opzeggen</summary><p>${ab.plan === 'jaar'
       ? 'U kunt altijd opzeggen. Het jaar wordt dan niet verlengd. Het jaarbedrag wordt niet terugbetaald; uw kinderen houden toegang tot het einde van het betaalde jaar.'
@@ -160,14 +160,27 @@ async function wisKind(id) {
   try { await functie('ouder', { actie: 'kind_verwijderen', kind: id }); } catch (err) { return melding(err.message, true); }
   melding('Verwijderd.'); await laad();
 }
+let klok = null;
 async function koppel(kind, app) {
   try {
     const j = await functie('ouder', { actie: 'koppelcode', kind, app });
     $('#kpNaam').textContent = ST.kinderen.find(x => x.id === kind).naam;
     $('#kpApp').textContent = APPNAAM[app];
-    $('#kpCode').textContent = j.code;
+    $('#kpCode').textContent = j.code; $('#kpCode').classList.remove('verlopen');
     $('#kpLink').textContent = j.link; $('#kpLink').href = j.link;
+    $('#kpNieuw').onclick = () => koppel(kind, app);
     $('#koppelKaart').hidden = false; $('#koppelKaart').scrollIntoView({ behavior: 'smooth' });
+    // aftellen; is de code verlopen, dan maakt de ouder met één klik een nieuwe
+    clearInterval(klok);
+    const tot = j.verloopt || Date.now() + 15 * 60e3;
+    const tik = () => {
+      const s = Math.max(0, Math.round((tot - Date.now()) / 1000));
+      if (s > 0) { $('#kpGeldig').textContent = `Deze code werkt één keer en is nog ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} minuten geldig.`; $('#kpNieuw').textContent = 'Andere code maken'; return; }
+      clearInterval(klok); $('#kpCode').classList.add('verlopen');
+      $('#kpGeldig').textContent = 'Deze code is verlopen. Geen probleem: maak een nieuwe code en typ die in op het apparaat van uw kind.';
+      $('#kpNieuw').textContent = 'Nieuwe code maken';
+    };
+    tik(); klok = setInterval(tik, 1000);
   } catch (e) { melding(e.message, true); }
 }
 async function trekIn(id) {
@@ -208,7 +221,7 @@ async function verwijder() {
   $('#fKind').addEventListener('submit', bewaarKind);
   $('#export').onclick = exporteer;
   $('#verwijder').onclick = verwijder;
-  $('#kpSluit').onclick = () => { $('#koppelKaart').hidden = true; };
+  $('#kpSluit').onclick = () => { $('#koppelKaart').hidden = true; clearInterval(klok); };
   $('#kpKopieer').onclick = () => navigator.clipboard.writeText($('#kpLink').href).then(() => melding('Link gekopieerd.'));
   $('#kinderen').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -219,9 +232,12 @@ async function verwijder() {
   });
   await laad();
   // terug van Mollie: de webhook is meestal binnen een paar seconden verwerkt
-  if (new URLSearchParams(location.search).get('betaling') === 'terug') {
-    history.replaceState(null, '', 'account.html');
-    for (let i = 0; i < 10 && ST && ST.st.abonnement && ST.st.abonnement.status === 'wacht_op_betaling'; i++) { await new Promise(r => setTimeout(r, 2000)); await laad(); }
-    if (ST && ST.st.toegang.ok) { melding('Gelukt! Koppel nu het apparaat van uw kind.'); try { sessionStorage.removeItem('opniveau-keuze'); } catch (e) {} }
+  // en ook als de ouder later terugkomt terwijl de betaling nog loopt: zelf blijven controleren (hooguit 5 minuten)
+  const terug = new URLSearchParams(location.search).get('betaling') === 'terug';
+  if (terug) history.replaceState(null, '', 'account.html');
+  const wacht = () => ST && ST.st.abonnement && ST.st.abonnement.status === 'wacht_op_betaling';
+  if (wacht()) {
+    for (let i = 0; i < 100 && wacht(); i++) { await new Promise(r => setTimeout(r, i < 20 ? 2000 : 5000)); if (!document.hidden) await laad(); }
+    if (ST && ST.st.toegang.ok) { melding('Gelukt, uw betaling is binnen! Koppel nu het apparaat van uw kind.'); try { sessionStorage.removeItem('opniveau-keuze'); } catch (e) {} }
   }
 })();

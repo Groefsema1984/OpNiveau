@@ -109,3 +109,4 @@ header.top nav a.knop{color:#fff}
 .prijstabel tr.app-r,.prijstabel tr.app-t,.prijstabel tr.app-rt{border-top:0}
 #kiezer .pakketten{grid-template-columns:1fr}
 .pakket .status{align-self:flex-start}
+.code.verlopen{opacity:.35;text-decoration:line-through}
