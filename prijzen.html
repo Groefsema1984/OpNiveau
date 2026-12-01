@@ -19,37 +19,35 @@
   <p class="lead">Probeer het eerst <b>7 dagen gratis</b>. Bevalt het, dan loopt het daarna vanzelf door. Bevalt het niet, zeg dan op in de proefweek en u betaalt niets.</p>
 </section>
 
-<form id="kiezer" class="kaart">
-  <h2>1. Kies een programma</h2>
-  <div class="grid pakketten">
-    <label class="pakket app-r"><input type="radio" name="pakket" value="rekenen"><span><b>Alleen Rekenen</b><span class="prijs" data-prijs="rekenen"></span><span class="zacht klein">Rekenen op Niveau</span></span></label>
-    <label class="pakket app-t"><input type="radio" name="pakket" value="taal"><span><b>Alleen Taal</b><span class="prijs" data-prijs="taal"></span><span class="zacht klein">Taal op Niveau</span></span></label>
-    <label class="pakket app-rt"><input type="radio" name="pakket" value="combi" checked><span><b>Rekenen + Taal</b> <span class="status ok">voordeligst</span><span class="prijs" data-prijs="combi"></span><span class="zacht klein">Beide programma's</span></span></label>
-  </div>
+<section class="kaart">
+  <h2>Prijs per kind</h2>
+  <div class="tabel"><table class="prijstabel">
+    <thead><tr><th scope="col">Programma</th><th scope="col">Per maand</th><th scope="col">Per jaar</th></tr></thead>
+    <tbody>
+      <tr class="app-r"><th scope="row">Alleen Rekenen<small>Rekenen op Niveau</small></th><td><a href="account.html?aanmelden=1&amp;pakket=rekenen&amp;plan=maand"><b>€2,50</b> per maand</a></td><td><a href="account.html?aanmelden=1&amp;pakket=rekenen&amp;plan=jaar"><b>€20</b> per jaar</a></td></tr>
+      <tr class="app-t"><th scope="row">Alleen Taal<small>Taal op Niveau</small></th><td><a href="account.html?aanmelden=1&amp;pakket=taal&amp;plan=maand"><b>€2,50</b> per maand</a></td><td><a href="account.html?aanmelden=1&amp;pakket=taal&amp;plan=jaar"><b>€20</b> per jaar</a></td></tr>
+      <tr class="app-rt"><th scope="row">Rekenen + Taal <span class="status ok">voordeligst</span><small>Beide programma's</small></th><td><a href="account.html?aanmelden=1&amp;pakket=combi&amp;plan=maand"><b>€4</b> per maand</a></td><td><a href="account.html?aanmelden=1&amp;pakket=combi&amp;plan=jaar"><b>€35</b> per jaar</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="zacht klein">Klik op een prijs om met die keuze aan te melden. Alle prijzen zijn inclusief btw.</p>
+</section>
 
-  <h2 class="mt2">2. Per maand of per jaar</h2>
-  <div class="schakel" role="radiogroup" aria-label="Betalen">
-    <label><input type="radio" name="plan" value="maand" checked><span>Per maand</span></label>
-    <label><input type="radio" name="plan" value="jaar"><span>Per jaar</span></label>
-  </div>
-  <p class="zacht klein" id="planUitleg"></p>
-
-  <h2 class="mt2">3. Hoeveel kinderen?</h2>
-  <div class="schakel" role="radiogroup" aria-label="Aantal kinderen">
-    <label><input type="radio" name="n" value="1" checked><span>1</span></label>
-    <label><input type="radio" name="n" value="2"><span>2</span></label>
-    <label><input type="radio" name="n" value="3"><span>3</span></label>
-    <label><input type="radio" name="n" value="4"><span>4</span></label>
-  </div>
-  <p class="zacht klein">Gezinskorting: het tweede kind krijgt 40% korting, het derde 50% en het vierde 60%.</p>
-
-  <div class="totaal" aria-live="polite">
-    <div id="opbouw"></div>
-    <div class="rij"><span class="ruimte"><b>Na de gratis proefweek</b></span><span class="prijs" id="totaal"></span></div>
-  </div>
+<section class="kaart">
+  <h2>Gezinskorting</h2>
+  <p>Meer kinderen? Dan krijgt elk volgend kind korting. Een gezinsabonnement is niet nodig: u voegt de kinderen gewoon toe in uw ouderportaal.</p>
+  <div class="tabel"><table class="prijstabel korting">
+    <thead><tr><th scope="col">Kind</th><th scope="col">Korting</th><th scope="col">Rekenen + Taal per maand</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1e kind</th><td>volle prijs</td><td>€4</td></tr>
+      <tr><th scope="row">2e kind</th><td><b>40%</b> korting</td><td>€2,40</td></tr>
+      <tr><th scope="row">3e kind</th><td><b>50%</b> korting</td><td>€2</td></tr>
+      <tr><th scope="row">4e kind</th><td><b>60%</b> korting</td><td>€1,60</td></tr>
+    </tbody>
+  </table></div>
+  <p class="zacht klein">Voorbeeld: Rekenen + Taal per maand voor twee kinderen kost €4 + €2,40 = <b>€6,40 per maand</b>.</p>
   <p class="rij mt"><a class="knop" id="aanmelden" href="account.html?aanmelden=1">Aanmelden: 7 dagen gratis</a></p>
-  <p class="zacht klein">Bij het aanmelden betaalt u eenmalig €0,01 met iDEAL. Zo weten wij dat de bankrekening van u is, en mag Mollie na de proefweek automatisch afschrijven. U ziet bij het aanmelden precies wat u gaat betalen.</p>
-</form>
+  <p class="zacht klein">Bij het aanmelden kiest u het programma, per maand of per jaar en het aantal kinderen. U ziet dan precies wat u gaat betalen.</p>
+</section>
 
 <section class="kaart">
   <h2>Goed om te weten</h2>
@@ -59,12 +57,11 @@
     <li><b>Per jaar:</b> u betaalt in één keer voor een heel jaar en bent goedkoper uit. U kunt op elk moment opzeggen; dan wordt het jaar niet verlengd. <b>Het jaarbedrag wordt niet terugbetaald</b>, maar u houdt wel toegang tot het einde van het betaalde jaar.</li>
     <li><b>Kind erbij of eraf?</b> Dat regelt u zelf in uw ouderportaal. Het nieuwe bedrag geldt vanaf de volgende afschrijving.</li>
     <li><b>14 dagen bedenktijd.</b> Bedenkt u zich binnen 14 dagen na het aanmelden, dan krijgt u terug wat u betaalde (min de dagen na de proefweek die u al gebruikte). Zie de <a href="voorwaarden.html">voorwaarden</a>.</li>
+    <li><b>Bankrekening bevestigen.</b> Bij het aanmelden betaalt u eenmalig €0,01 met iDEAL. Zo weten wij dat de bankrekening van u is, en mag Mollie na de proefweek automatisch afschrijven.</li>
     <li>Betalen gaat via Mollie: de eerste keer met iDEAL, daarna automatisch via incasso. Alle prijzen zijn inclusief btw.</li>
   </ul>
 </section>
 </main>
 <footer>© 2026 Op Niveau · <a href="prijzen.html">Prijzen</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="voorwaarden.html">Voorwaarden</a></footer>
-<script src="js/tarieven.js"></script>
-<script src="js/prijzen.js"></script>
 </body>
 </html>
