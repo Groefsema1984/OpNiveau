@@ -1,0 +1,147 @@
+/* ==========================================================================
+   Op Niveau · huisstijl v1 (2 december 2026)
+   Eén stijlbestand voor alle apps: Rekenen, Taal, Engels, Topo, Geschiedenis,
+   Woordjes en de basissite. Regel: kleur alleen in boven- en onderbanner,
+   de lesomgeving blijft rustig (wit, lichtgrijs, één gedempte vakkleur).
+
+   Gebruik:
+     <html lang="nl" data-vak="topo">          (rekenen|taal|engels|topo|geschiedenis|woordjes)
+     <link rel="stylesheet" href="huisstijl/op-niveau.css">
+   Paden naar lettertypen zijn relatief aan dit bestand (map fonts/ ernaast).
+   ========================================================================== */
+
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:600 800;font-display:swap;
+  src:url("fonts/montserrat-latin.woff2") format("woff2")}
+@font-face{font-family:"Lexend";font-style:normal;font-weight:300 700;font-display:swap;
+  src:url("fonts/lexend-latin.woff2") format("woff2")}
+
+:root{
+  /* --- merkkleuren (alleen banners, golfpijl, knop Aanmelden/Verder) --- */
+  --on-navy:#0C1D48;
+  --on-navy-2:#16307A;
+  --on-oranje:#F28C28;
+  --on-geel:#F7C948;
+  --on-turkoois:#22B8A7;
+  --on-paars:#7B55D6;
+
+  /* --- lesomgeving (rustig) --- */
+  --on-bg:#F5F6F9;          /* ondergrond */
+  --on-kaart:#FFFFFF;       /* vlakken */
+  --on-ink:#17213C;         /* tekst */
+  --on-zacht:#5B6478;       /* bijtekst */
+  --on-lijn:#E2E5EC;        /* randen */
+  --on-ring:#ECEEF3;        /* lege voortgang */
+  --on-goed:#2E8B57;  --on-goed-bg:#EAF6EF;
+  --on-fout:#C2453D;  --on-fout-bg:#FBEDEC;
+  --on-banner-tekst:#C9D2EA;
+
+  /* --- vakkleuren: --on-vak (op licht, voor knoppen/koppen) en --on-vak-banner (op navy) --- */
+  --on-rekenen:#C8651A;      --on-rekenen-banner:#F28C28;
+  --on-taal:#127F76;         --on-taal-banner:#22B8A7;
+  --on-engels:#6544B8;       --on-engels-banner:#A98BF0;
+  --on-topo:#9A6B00;         --on-topo-banner:#F7C948;
+  --on-geschiedenis:#8A4B2A; --on-geschiedenis-banner:#E39A6B;
+  --on-woordjes:#2F6FB3;     --on-woordjes-banner:#7FB0E6;
+
+  --on-vak:var(--on-oranje); --on-vak-banner:var(--on-oranje); --on-vak-bg:#FDF3EA;
+
+  /* --- letters --- */
+  --on-kop:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --on-tekst:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  /* --- maat --- */
+  --on-radius:12px; --on-radius-klein:8px;
+  --on-schaduw:0 1px 2px rgba(12,29,72,.06),0 6px 18px -12px rgba(12,29,72,.25);
+}
+[data-vak="rekenen"]     {--on-vak:var(--on-rekenen);     --on-vak-banner:var(--on-rekenen-banner);     --on-vak-bg:#FBEFE5}
+[data-vak="taal"]        {--on-vak:var(--on-taal);        --on-vak-banner:var(--on-taal-banner);        --on-vak-bg:#E7F4F2}
+[data-vak="engels"]      {--on-vak:var(--on-engels);      --on-vak-banner:var(--on-engels-banner);      --on-vak-bg:#EFEAF8}
+[data-vak="topo"]        {--on-vak:var(--on-topo);        --on-vak-banner:var(--on-topo-banner);        --on-vak-bg:#FAF3E0}
+[data-vak="geschiedenis"]{--on-vak:var(--on-geschiedenis);--on-vak-banner:var(--on-geschiedenis-banner);--on-vak-bg:#F6EDE7}
+[data-vak="woordjes"]    {--on-vak:var(--on-woordjes);    --on-vak-banner:var(--on-woordjes-banner);    --on-vak-bg:#E9F1FA}
+
+/* Donkere modus van het apparaat: alleen de lesomgeving wordt donker, banners blijven gelijk */
+@media (prefers-color-scheme:dark){
+  :root:not([data-thema="licht"]){
+    --on-bg:#0E1530; --on-kaart:#151E3D; --on-ink:#E8EBF3; --on-zacht:#A3ABC0; --on-lijn:#26304D; --on-ring:#222C4A;
+    --on-goed-bg:#12332A; --on-fout-bg:#3A1D1F; --on-vak-bg:#1B2547; color-scheme:dark}
+  :root:not([data-thema="licht"]) [data-vak],:root:not([data-thema="licht"])[data-vak]{--on-vak:var(--on-vak-banner)}
+}
+:root[data-thema="donker"]{
+  --on-bg:#0E1530; --on-kaart:#151E3D; --on-ink:#E8EBF3; --on-zacht:#A3ABC0; --on-lijn:#26304D; --on-ring:#222C4A;
+  --on-goed-bg:#12332A; --on-fout-bg:#3A1D1F; --on-vak-bg:#1B2547; --on-vak:var(--on-vak-banner); color-scheme:dark}
+
+/* ---------- basis ---------- */
+.on-body{margin:0;background:var(--on-bg);color:var(--on-ink);font-family:var(--on-tekst);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.on-body h1,.on-body h2,.on-body h3,.on-kop{font-family:var(--on-kop);font-weight:800;line-height:1.15;text-wrap:balance;margin:0}
+.on-label{font-family:var(--on-kop);font-weight:700;font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:var(--on-zacht)}
+.on-cijfers{font-variant-numeric:tabular-nums}
+
+/* ---------- bovenbanner (kleurrijk) ---------- */
+.on-banner{position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(120deg,var(--on-navy) 0%,var(--on-navy-2) 100%)}
+.on-raster{background-image:
+  linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px),
+  linear-gradient(120deg,var(--on-navy) 0%,var(--on-navy-2) 100%);
+  background-size:44px 44px,44px 44px,auto}
+.on-banner .on-golf{position:absolute;right:-20px;bottom:-30px;width:min(38%,420px);opacity:.95;height:auto;pointer-events:none}
+.on-banner a{color:#DCE3F5}
+.on-banner p{color:var(--on-banner-tekst)}
+.on-balk{z-index:1;display:flex;align-items:center;gap:1rem 1.25rem;flex-wrap:wrap;padding:.8rem max(16px,1.5rem);position:relative}
+.on-balk .on-rechts{margin-left:auto;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.on-tab{color:var(--on-banner-tekst);text-decoration:none;font-family:var(--on-kop);font-weight:700;font-size:.9rem;padding:.4rem .8rem;border-radius:var(--on-radius-klein)}
+.on-tab[aria-current="page"],.on-tab.aan{background:rgba(255,255,255,.12);color:#fff}
+.on-banner-vak{color:var(--on-vak-banner)}
+
+/* Smalle balk tijdens het oefenen: geen golfpijl, geen raster */
+.on-oefenbalk{background:var(--on-navy);color:#fff;display:flex;align-items:center;gap:1rem;padding:.55rem max(16px,1rem)}
+.on-oefenbalk .on-woordmerk{height:30px}
+.on-oefenbalk .on-stop{margin-left:auto;color:var(--on-banner-tekst);font-weight:700;font-size:.85rem;background:none;border:0;cursor:pointer;font-family:var(--on-kop)}
+.on-voortgang{height:6px;background:var(--on-ring)}
+.on-voortgang>i{display:block;height:100%;width:var(--p,0%);background:var(--on-vak);transition:width .3s}
+
+/* ---------- onderbanner ---------- */
+.on-onder{background:var(--on-navy);color:#AEB8D6;font-size:.85rem}
+.on-onder::before{content:"";display:block;height:14px;background:url("logo/draad.svg") center/100% 100% no-repeat}
+.on-onder .on-in{display:flex;gap:1rem 2rem;flex-wrap:wrap;align-items:center;padding:1.1rem max(16px,1.5rem) 1.4rem}
+.on-onder a{color:#DCE3F5}
+
+/* ---------- woordmerk ---------- */
+.on-woordmerk{height:44px;width:auto;display:block}
+
+/* ---------- knoppen ---------- */
+.on-knop{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-family:var(--on-kop);font-weight:700;font-size:.95rem;
+  border-radius:10px;padding:.65rem 1.15rem;border:1.5px solid transparent;text-decoration:none;cursor:pointer;line-height:1.2}
+.on-knop:focus-visible{outline:3px solid var(--on-geel);outline-offset:2px}
+.on-knop-actie{background:var(--on-oranje);color:#1B1206}            /* Aanmelden, Verder oefenen: max. 1 per scherm */
+.on-knop-vak{background:var(--on-vak);color:#fff}                     /* Oefen, Controleer */
+.on-knop-rand{background:var(--on-kaart);border-color:var(--on-lijn);color:var(--on-ink)}
+.on-banner .on-knop-rand{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+
+/* ---------- vlakken ---------- */
+.on-kaart{background:var(--on-kaart);border:1px solid var(--on-lijn);border-radius:var(--on-radius);padding:1.1rem}
+.on-raster-kaarten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem}
+
+/* ---------- opgave ---------- */
+.on-opgave{background:var(--on-kaart);border:1px solid var(--on-lijn);border-radius:var(--on-radius);padding:1rem 1.1rem;font-size:1.08rem;line-height:1.65}
+.on-optie{display:flex;gap:.7rem;align-items:center;width:100%;text-align:left;background:var(--on-kaart);color:var(--on-ink);
+  border:1.5px solid var(--on-lijn);border-radius:10px;padding:.7rem .9rem;font:700 1rem var(--on-tekst);cursor:pointer}
+.on-optie>b{width:1.6rem;height:1.6rem;border-radius:6px;background:var(--on-bg);display:grid;place-items:center;font-size:.8rem;color:var(--on-zacht);flex:none}
+.on-optie:hover{border-color:var(--on-vak)}
+.on-optie[aria-pressed="true"],.on-optie.gekozen{border-color:var(--on-vak);background:var(--on-vak-bg)}
+.on-optie.goed{border-color:var(--on-goed);background:var(--on-goed-bg)}
+.on-optie.fout{border-color:var(--on-fout);background:var(--on-fout-bg)}
+.on-uitleg{border-left:4px solid var(--on-vak);background:var(--on-vak-bg);border-radius:0 var(--on-radius-klein) var(--on-radius-klein) 0;padding:.8rem 1rem}
+
+/* ---------- voortgang ---------- */
+.on-meter{height:8px;border-radius:9px;background:var(--on-ring);overflow:hidden}
+.on-meter>i{display:block;height:100%;width:var(--p,0%);background:var(--c,var(--on-vak));border-radius:9px}
+.on-pil{display:inline-block;justify-self:start;align-self:start;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.15rem .55rem;border-radius:999px;background:var(--on-ring);color:var(--on-zacht)}
+.on-pil-vak{background:var(--on-vak-bg);color:var(--on-vak)}
+
+/* ---------- beloning: hier mag het weer feestelijk ---------- */
+.on-feest{background:linear-gradient(120deg,var(--on-navy),var(--on-navy-2));color:#fff;border-radius:var(--on-radius);padding:1.4rem;position:relative;overflow:hidden}
+.on-feest::after{content:"";position:absolute;right:-30px;bottom:-20px;width:220px;height:110px;background:url("logo/golfpijl.svg") center/contain no-repeat;opacity:.9}
+
+@media (prefers-reduced-motion:reduce){.on-voortgang>i{transition:none}}
