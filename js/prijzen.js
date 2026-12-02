@@ -41,7 +41,7 @@
     if (appVakken.length) vanApps();
     const pakket = kies('pakket'), plan = kies('plan'), n = +kies('n'), per = plan === 'jaar' ? 'per jaar' : 'per maand';
     // Woordjes, Engels, Geschiedenis of Topo erbij kan alleen bij een ander pakket dan die app zelf
-    for (const v of extraVakken) { const rij = v.closest('label'); rij.classList.toggle('verborgen', pakket === v.value);
+    for (const v of extraVakken) { const rij = v.closest('label'); rij.classList.toggle('verborgen', pakket === v.value || appVakken.length > 0);
       const pr = rij.querySelector('[data-extraprijs]'); if (pr) pr.textContent = `+${euroC(Math.round(parseFloat(TARIEVEN.extra[v.value][plan]) * 100))} ${per} per kind`; }
     const extra = extraVakken.filter(v => v.checked && v.value !== pakket).map(v => v.value).sort();
     for (const el of f.querySelectorAll('[data-prijs]')) el.innerHTML = `${euroC(gezinsprijs(el.dataset.prijs, plan, 1).totaal)} <small>${per} per kind</small>`;
