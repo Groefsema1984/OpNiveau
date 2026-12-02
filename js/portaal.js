@@ -3,15 +3,16 @@
 const GROEPEN = ['groep 3', 'groep 4', 'groep 5', 'groep 6', 'groep 7', 'groep 8',
   'klas 1 vmbo', 'klas 2 vmbo', 'klas 3 vmbo', 'klas 4 vmbo', 'klas 1 havo', 'klas 2 havo', 'klas 3 havo', 'klas 4 havo', 'klas 5 havo',
   'klas 1 vwo', 'klas 2 vwo', 'klas 3 vwo', 'klas 4 vwo', 'klas 5 vwo', 'klas 6 vwo'];
-const APPNAAM = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', typen: 'Typen op Niveau' };
-const PAKKET = { combi: { naam: 'Rekenen + Taal', apps: ['rekenen', 'taal'] }, rekenen: { naam: 'Alleen Rekenen', apps: ['rekenen'] }, taal: { naam: 'Alleen Taal', apps: ['taal'] }, woordjes: { naam: 'Alleen Woordjes', apps: ['woordjes'] }, engels: { naam: 'Alleen Engels', apps: ['engels'] }, geschiedenis: { naam: 'Alleen Geschiedenis', apps: ['geschiedenis'] }, topo: { naam: 'Alleen Topo', apps: ['topo'] }, typen: { naam: 'Alleen Typen', apps: ['typen'] } };
+const APPNAAM = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau' };
+const PAKKET = { combi: { naam: 'Rekenen + Taal', apps: ['rekenen', 'taal'] }, rekenen: { naam: 'Alleen Rekenen', apps: ['rekenen'] }, taal: { naam: 'Alleen Taal', apps: ['taal'] }, woordjes: { naam: 'Alleen Woordjes', apps: ['woordjes'] }, engels: { naam: 'Alleen Engels', apps: ['engels'] }, geschiedenis: { naam: 'Alleen Geschiedenis', apps: ['geschiedenis'] }, topo: { naam: 'Alleen Topo', apps: ['topo'] }, typen: { naam: 'Alleen Typen', apps: ['typen'] }, natuur: { naam: 'Alleen Natuur & Techniek', apps: ['natuur'] } };
 // extra modules bij een pakket (de prijs komt van de server)
-const EXTRA_NAAM = { woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', typen: 'Typen op Niveau' };
+const EXTRA_NAAM = { woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau' };
 const EXTRA_INFO = {
   woordjes: { kort: 'Woordjes', uitleg: 'Woordjes Engels, Duits, Frans en Spaans leren voor de middelbare school', bewaard: 'De woordenlijsten blijven bewaard als u het later weer aanzet.' },
   engels:   { kort: 'Engels', uitleg: 'Engels luisteren, lezen, grammatica en spreken op het eigen niveau, van groep 3 tot het eindexamen', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
   geschiedenis: { kort: 'Geschiedenis', uitleg: 'De tien tijdvakken en de Canon van Nederland, van groep 5 tot klas 3', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
   topo: { kort: 'Topo', uitleg: 'Topografie van Nederland, Europa en de wereld op een echte kaart, van groep 4 tot de brugklas', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
+  natuur: { kort: 'Natuur & Techniek', uitleg: 'Je lichaam, dieren en planten, stoffen, energie, aarde en techniek, met proefjes, van groep 3 tot klas 3', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
   typen: { kort: 'Typen', uitleg: 'Blind typen met tien vingers, van de thuisrij tot het typdiploma, van groep 5 tot de brugklas', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
 };
 const PER = { maand: 'per maand', jaar: 'per jaar' };

@@ -8,9 +8,11 @@
 <meta name="robots" content="noindex">
 <title>Ouderportaal · Taal en Rekenen op Niveau</title>
 <link rel="stylesheet" href="stijl.css">
+<link rel="icon" href="huisstijl/logo/icoon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0C1D48">
 </head>
 <body>
-<header class="top"><a class="merk" href="./"><i></i>Taal en Rekenen op Niveau</a>
+<header class="top"><a class="merk" href="./"><img src="huisstijl/logo/woordmerk-basis-licht.svg" alt="Taal en Rekenen op Niveau" width="290" height="64"></a>
   <nav><a href="./#hoe">Zo werkt het</a><a href="prijzen.html">Prijzen</a><button class="knop klein zacht verborgen" id="uitlog">Uitloggen</button></nav></header>
 
 <main class="wrap smal">
@@ -32,12 +34,14 @@
           <label class="pakket app-g" data-toon="geschiedenis"><input type="radio" name="kPakket" value="geschiedenis"><span><b>Alleen Geschiedenis</b><span class="prijs" data-prijs="geschiedenis"></span><span class="zacht klein">Geschiedenis op Niveau (groep 5 tot klas 3)</span></span></label>
           <label class="pakket app-o" data-toon="topo"><input type="radio" name="kPakket" value="topo"><span><b>Alleen Topo</b><span class="prijs" data-prijs="topo"></span><span class="zacht klein">Topo op Niveau (groep 4 tot de brugklas)</span></span></label>
           <label class="pakket app-ty" data-toon="typen"><input type="radio" name="kPakket" value="typen"><span><b>Alleen Typen</b><span class="prijs" data-prijs="typen"></span><span class="zacht klein">Typen op Niveau (groep 5 tot de brugklas)</span></span></label>
+          <label class="pakket app-nt" data-toon="natuur"><input type="radio" name="kPakket" value="natuur"><span><b>Alleen Natuur &amp; Techniek</b><span class="prijs" data-prijs="natuur"></span><span class="zacht klein">Natuur &amp; Techniek op Niveau (groep 3 tot klas 3)</span></span></label>
         </div>
         <label class="vink mt1" id="kExtraRij" data-toon="woordjes"><input type="checkbox" name="kExtra" value="woordjes"> <span><b>Woordjes op Niveau erbij</b> <span class="zacht klein" id="kExtraPrijs" data-extraprijs></span><br><span class="zacht klein">Woordjes Engels, Duits, Frans en Spaans leren voor de middelbare school.</span></span></label>
         <label class="vink mt1" id="kExtraRijEngels" data-toon="engels"><input type="checkbox" name="kExtra" value="engels"> <span><b>Engels op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Engels luisteren, lezen, grammatica en spreken op het eigen niveau, van groep 3 tot het eindexamen.</span></span></label>
         <label class="vink mt1" id="kExtraRijGeschiedenis" data-toon="geschiedenis"><input type="checkbox" name="kExtra" value="geschiedenis"> <span><b>Geschiedenis op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">De tien tijdvakken en de Canon van Nederland, van groep 5 tot klas 3.</span></span></label>
         <label class="vink mt1" id="kExtraRijTopo" data-toon="topo"><input type="checkbox" name="kExtra" value="topo"> <span><b>Topo op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Topografie van Nederland, Europa en de wereld op een echte kaart, van groep 4 tot de brugklas.</span></span></label>
         <label class="vink mt1" id="kExtraRijTypen" data-toon="typen"><input type="checkbox" name="kExtra" value="typen"> <span><b>Typen op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Blind typen met tien vingers, van de thuisrij tot het typdiploma, van groep 5 tot de brugklas.</span></span></label>
+        <label class="vink mt1" id="kExtraRijNatuur" data-toon="natuur"><input type="checkbox" name="kExtra" value="natuur"> <span><b>Natuur &amp; Techniek op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Lichaam, dieren en planten, stoffen, energie, aarde en techniek, met proefjes</span></span></label>
         <h2 class="stapkop mt2"><b>2</b> Per maand of per jaar</h2>
         <div class="schakel" role="radiogroup" aria-label="Betalen">
           <label><input type="radio" name="kPlan" value="maand" checked><span>Per maand</span></label>
@@ -124,7 +128,7 @@
     </div>
   </section>
 </main>
-<footer>© 2026 Op Niveau · <a href="prijzen.html">Prijzen</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="voorwaarden.html">Voorwaarden</a></footer>
+<footer><img class="voetmerk" src="huisstijl/logo/woordmerk-algemeen-licht.svg" alt="" width="261" height="64"><span>© 2026 Op Niveau · <a href="prijzen.html">Prijzen</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="voorwaarden.html">Voorwaarden</a></span></footer>
 <script src="config.js"></script>
 <script src="vendor/supabase-2.49.4.js"></script>
 <script src="js/gedeeld.js"></script>

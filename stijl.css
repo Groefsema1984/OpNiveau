@@ -1,11 +1,12 @@
 /* Taal en Rekenen op Niveau · ouderomgeving. © 2026 Op Niveau */
-@font-face{font-family:Raleway;src:url(fonts/raleway-latin.woff2) format('woff2');font-weight:300 800;font-display:swap}
-:root{--oranje:#F08A09;--knop:#B85F00;--ink:#171C24;--zacht:#5B6270;--lijn:#E4E1DA;--bg:#FAF8F4;--kaart:#fff;--groen:#1F7A4D;--rood:#B3261E;--taal:#2F6FB3;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--ink:#F2EFE9;--zacht:#A8ADB8;--lijn:#2E3440;--bg:#12161D;--kaart:#1A1F28;--knop:#F08A09;--groen:#5FC38E;--rood:#F08A80;--taal:#7FB0E6;color-scheme:dark}}
+@font-face{font-family:Lexend;src:url(huisstijl/fonts/lexend-latin.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:Montserrat;src:url(huisstijl/fonts/montserrat-latin.woff2) format('woff2');font-weight:600 800;font-display:swap}
+:root{--navy:#0C1D48;--navy2:#16307A;--oranje:#F28C28;--knop:#B4570F;--ink:#17213C;--zacht:#5B6478;--lijn:#E2E5EC;--bg:#F5F6F9;--kaart:#fff;--groen:#2E8B57;--rood:#C2453D;--taal:#127F76;--topo:#9A6B00;--rekenen:#C8651A;--kop:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--ink:#E8EBF3;--zacht:#A3ABC0;--lijn:#26304D;--bg:#0E1530;--kaart:#151E3D;--knop:#F28C28;--groen:#5FC38E;--rood:#F08A80;--taal:#22B8A7;--topo:#F7C948;--rekenen:#F28C28;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;font:17px/1.55 Raleway,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+body{margin:0;font:17px/1.6 Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
 a{color:var(--knop)}
-h1,h2,h3{line-height:1.2;margin:0 0 .4em}
+h1,h2,h3{line-height:1.15;margin:0 0 .4em;font-family:var(--kop);text-wrap:balance}
 h1{font-size:clamp(30px,5vw,46px);font-weight:800}
 h2{font-size:clamp(23px,3.2vw,30px);font-weight:750}
 .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
@@ -48,11 +49,11 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--lijn);vertic
 .tabel{overflow-x:auto}
 .stappen{counter-reset:s;list-style:none;padding:0}
 .stappen li{counter-increment:s;position:relative;padding-left:44px;margin:14px 0}
-.stappen li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--oranje);color:#fff;font-weight:800;display:grid;place-items:center}
+.stappen li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center}
 .cijfer{font-size:30px;font-weight:800}
 footer{margin:48px 0 0;padding:24px 16px;border-top:1px solid var(--lijn);color:var(--zacht);font-size:14px;text-align:center}
 .concept{background:color-mix(in srgb,var(--oranje) 16%,transparent);border-left:4px solid var(--oranje);padding:10px 14px;border-radius:8px;font-size:15px}
-.app-r{border-top:5px solid var(--oranje)} .app-t{border-top:5px solid var(--taal)} .app-w{border-top:5px solid #2F6FB3} .app-e{border-top:5px solid #6544B8} .app-g{border-top:5px solid #8A4B2A} .app-o{border-top:5px solid #9A6B00} .app-ty{border-top:5px solid #B23A6E}
+.app-r{border-top:5px solid var(--rekenen)} .app-t{border-top:5px solid var(--taal)} .app-w{border-top:5px solid #2F6FB3} .app-e{border-top:5px solid #6544B8} .app-g{border-top:5px solid #8A4B2A} .app-o{border-top:5px solid var(--topo)} .app-ty{border-top:5px solid #B23A6E} .app-nt{border-top:5px solid #2E7D32}
 @media (max-width:560px){header.top nav{gap:10px;font-size:15px}.kaart{padding:16px}}
 .m0{margin:0}.mt{margin-top:14px}
 /* basissite: filmpje, schermafdrukken, prijzen */
@@ -65,7 +66,7 @@ footer{margin:48px 0 0;padding:24px 16px;border-top:1px solid var(--lijn);color:
 .schermen img{width:100%;height:auto;display:block;border-bottom:1px solid var(--lijn)}
 .schermen figcaption{padding:14px 16px;font-size:15px}
 header.top nav a[aria-current]{color:var(--knop)}
-.app-rt{border-top:5px solid;border-image:linear-gradient(90deg,var(--oranje) 50%,var(--taal) 50%) 1}
+.app-rt{border-top:5px solid;border-image:linear-gradient(90deg,var(--rekenen) 50%,var(--taal) 50%) 1}
 .pakketten{margin:8px 0}
 .pakket{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--lijn);border-radius:14px;padding:16px;cursor:pointer;background:var(--bg)}
 .pakket>span{display:flex;flex-direction:column;gap:4px}
@@ -99,20 +100,50 @@ header.top nav a.knop{color:#fff}
 .prijstabel td a{text-decoration:none;color:var(--ink);display:inline-block;padding:6px 12px;border-radius:10px;border:2px solid var(--lijn)}
 .prijstabel td a:hover{border-color:var(--knop)}
 .prijstabel td a b{font-size:22px;color:var(--knop)}
-.prijstabel tr.app-r th{border-left:5px solid var(--oranje)}.prijstabel tr.app-t th{border-left:5px solid var(--taal)}
-.prijstabel tr.app-rt th{border-left:5px solid var(--oranje);border-image:none}
+.prijstabel tr.app-r th{border-left:5px solid var(--rekenen)}.prijstabel tr.app-t th{border-left:5px solid var(--taal)}
+.prijstabel tr.app-rt th{border-left:5px solid var(--rekenen);border-image:none}
 .prijstabel tr.app-rt{border-image:none}
 .prijstabel tr.app-w th{border-left:5px solid #2F6FB3}
 .prijstabel tr.app-e th{border-left:5px solid #6544B8}
 .prijstabel tr.app-g th{border-left:5px solid #8A4B2A}
 .prijstabel tr.app-o th{border-left:5px solid #9A6B00}
 .prijstabel tr.app-ty th{border-left:5px solid #B23A6E}
+.prijstabel tr.app-nt th{border-left:5px solid #2E7D32}
 .mt1{margin-top:12px}
 .stapkop{display:flex;align-items:center;gap:10px;font-size:21px}
-.stapkop b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--oranje);color:#fff;font-size:16px}
+.stapkop b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:16px}
 .overzicht h3{font-size:18px}
 .overzicht .prijs{font-size:26px}
-.prijstabel tr.app-r,.prijstabel tr.app-t,.prijstabel tr.app-rt,.prijstabel tr.app-w,.prijstabel tr.app-e,.prijstabel tr.app-g,.prijstabel tr.app-o,.prijstabel tr.app-ty{border-top:0}
+.prijstabel tr.app-r,.prijstabel tr.app-t,.prijstabel tr.app-rt,.prijstabel tr.app-w,.prijstabel tr.app-e,.prijstabel tr.app-g,.prijstabel tr.app-o,.prijstabel tr.app-ty,.prijstabel tr.app-nt{border-top:0}
 #kiezer .pakketten{grid-template-columns:1fr}
 .pakket .status{align-self:flex-start}
 .code.verlopen{opacity:.35;text-decoration:line-through}
+
+/* ===== huisstijl Op Niveau v1: kleur alleen in boven- en onderbanner ===== */
+header.top,.banner{background:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 100%);color:#fff}
+header.top{max-width:none;padding:12px max(16px,calc((100% - 1008px)/2));position:relative;z-index:1}
+.banner header.top{background:none}
+.banner{position:relative;overflow:hidden;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(120deg,var(--navy) 0%,var(--navy2) 100%);background-size:44px 44px,44px 44px,auto}
+.banner .golf{position:absolute;right:-24px;bottom:-34px;width:min(42%,470px);height:auto;pointer-events:none}
+header.top .merk{color:#fff;gap:12px}
+header.top .merk img{height:44px;width:auto;display:block}
+header.top .merk span{font-family:var(--kop);font-weight:700;color:#C9D2EA;border-left:1px solid #ffffff40;padding-left:12px}
+header.top nav a{color:#DCE3F5;font-family:var(--kop);font-weight:700;font-size:15px}
+header.top nav a[aria-current]{color:#F7C948}
+header.top nav a.knop{background:var(--oranje);color:#1B1206;font-family:var(--kop)}
+header.top nav .knop.zacht{color:#fff;box-shadow:inset 0 0 0 2px #ffffff80;background:transparent}
+.banner .held{position:relative;padding:28px 16px 44px}
+.banner .held h1{color:#fff;max-width:15em}
+.banner .held p.lead{color:#C9D2EA;max-width:560px}
+.banner .held .eyebrow{color:#F7C948}
+.banner .held .knop{background:var(--oranje);color:#1B1206}
+.banner .held .knop.zacht{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80}
+.knop{font-family:var(--kop)}
+.eyebrow{font-family:var(--kop)}
+.kaartmerk{height:46px;width:auto;display:block}
+.kaart h3:has(.kaartmerk){margin-bottom:12px}
+footer{border-top:0;background:var(--navy);color:#AEB8D6;padding:0 0 24px;display:flex;flex-direction:column;align-items:center;gap:12px}
+footer:before{content:"";display:block;width:100%;height:14px;background:url(huisstijl/logo/draad.svg) center/100% 100% no-repeat;margin-bottom:10px}
+footer a{color:#DCE3F5}
+footer .voetmerk{height:30px;width:auto}
+@media (max-width:700px){.banner .golf{opacity:.3;width:80%}header.top .merk img{height:38px}}
