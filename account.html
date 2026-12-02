@@ -27,7 +27,17 @@
           <label class="pakket app-r"><input type="radio" name="kPakket" value="rekenen"><span><b>Alleen Rekenen</b><span class="prijs" data-prijs="rekenen"></span><span class="zacht klein">Rekenen op Niveau</span></span></label>
           <label class="pakket app-t"><input type="radio" name="kPakket" value="taal"><span><b>Alleen Taal</b><span class="prijs" data-prijs="taal"></span><span class="zacht klein">Taal op Niveau</span></span></label>
           <label class="pakket app-rt"><input type="radio" name="kPakket" value="combi" checked><span><b>Rekenen + Taal</b> <span class="status ok">voordeligst</span><span class="prijs" data-prijs="combi"></span><span class="zacht klein">Beide programma's</span></span></label>
+          <label class="pakket app-w" data-toon="woordjes"><input type="radio" name="kPakket" value="woordjes"><span><b>Alleen Woordjes</b><span class="prijs" data-prijs="woordjes"></span><span class="zacht klein">Woordjes op Niveau (middelbare school)</span></span></label>
+          <label class="pakket app-e" data-toon="engels"><input type="radio" name="kPakket" value="engels"><span><b>Alleen Engels</b><span class="prijs" data-prijs="engels"></span><span class="zacht klein">Engels op Niveau (groep 3 tot vwo)</span></span></label>
+          <label class="pakket app-g" data-toon="geschiedenis"><input type="radio" name="kPakket" value="geschiedenis"><span><b>Alleen Geschiedenis</b><span class="prijs" data-prijs="geschiedenis"></span><span class="zacht klein">Geschiedenis op Niveau (groep 5 tot klas 3)</span></span></label>
+          <label class="pakket app-o" data-toon="topo"><input type="radio" name="kPakket" value="topo"><span><b>Alleen Topo</b><span class="prijs" data-prijs="topo"></span><span class="zacht klein">Topo op Niveau (groep 4 tot de brugklas)</span></span></label>
+          <label class="pakket app-ty" data-toon="typen"><input type="radio" name="kPakket" value="typen"><span><b>Alleen Typen</b><span class="prijs" data-prijs="typen"></span><span class="zacht klein">Typen op Niveau (groep 5 tot de brugklas)</span></span></label>
         </div>
+        <label class="vink mt1" id="kExtraRij" data-toon="woordjes"><input type="checkbox" name="kExtra" value="woordjes"> <span><b>Woordjes op Niveau erbij</b> <span class="zacht klein" id="kExtraPrijs" data-extraprijs></span><br><span class="zacht klein">Woordjes Engels, Duits, Frans en Spaans leren voor de middelbare school.</span></span></label>
+        <label class="vink mt1" id="kExtraRijEngels" data-toon="engels"><input type="checkbox" name="kExtra" value="engels"> <span><b>Engels op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Engels luisteren, lezen, grammatica en spreken op het eigen niveau, van groep 3 tot het eindexamen.</span></span></label>
+        <label class="vink mt1" id="kExtraRijGeschiedenis" data-toon="geschiedenis"><input type="checkbox" name="kExtra" value="geschiedenis"> <span><b>Geschiedenis op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">De tien tijdvakken en de Canon van Nederland, van groep 5 tot klas 3.</span></span></label>
+        <label class="vink mt1" id="kExtraRijTopo" data-toon="topo"><input type="checkbox" name="kExtra" value="topo"> <span><b>Topo op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Topografie van Nederland, Europa en de wereld op een echte kaart, van groep 4 tot de brugklas.</span></span></label>
+        <label class="vink mt1" id="kExtraRijTypen" data-toon="typen"><input type="checkbox" name="kExtra" value="typen"> <span><b>Typen op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Blind typen met tien vingers, van de thuisrij tot het typdiploma, van groep 5 tot de brugklas.</span></span></label>
         <h2 class="stapkop mt2"><b>2</b> Per maand of per jaar</h2>
         <div class="schakel" role="radiogroup" aria-label="Betalen">
           <label><input type="radio" name="kPlan" value="maand" checked><span>Per maand</span></label>
@@ -104,6 +114,7 @@
 
     <div class="kaart">
       <h2>Uw gegevens</h2>
+      <p><label class="vink"><input type="checkbox" id="weekmail"> <span>Stuur mij elke week een kort overzicht van wat mijn kinderen geoefend hebben</span></label></p>
       <p class="rij"><button class="knop zacht klein" id="export">Download al mijn gegevens</button>
         <a class="knop zacht klein" href="privacy.html">Privacyverklaring</a></p>
       <details><summary>Account verwijderen</summary>
@@ -117,7 +128,7 @@
 <script src="config.js"></script>
 <script src="vendor/supabase-2.49.4.js"></script>
 <script src="js/gedeeld.js"></script>
-<script src="js/tarieven.js"></script>
+<script src="js/tarieven.js"></script><script src="js/toon.js"></script>
 <script src="js/portaal.js"></script>
 <script src="js/prijzen.js"></script>
 </body>

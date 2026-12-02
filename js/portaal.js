@@ -3,8 +3,17 @@
 const GROEPEN = ['groep 3', 'groep 4', 'groep 5', 'groep 6', 'groep 7', 'groep 8',
   'klas 1 vmbo', 'klas 2 vmbo', 'klas 3 vmbo', 'klas 4 vmbo', 'klas 1 havo', 'klas 2 havo', 'klas 3 havo', 'klas 4 havo', 'klas 5 havo',
   'klas 1 vwo', 'klas 2 vwo', 'klas 3 vwo', 'klas 4 vwo', 'klas 5 vwo', 'klas 6 vwo'];
-const APPNAAM = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau' };
-const PAKKET = { combi: { naam: 'Rekenen + Taal', apps: ['rekenen', 'taal'] }, rekenen: { naam: 'Alleen Rekenen', apps: ['rekenen'] }, taal: { naam: 'Alleen Taal', apps: ['taal'] } };
+const APPNAAM = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', typen: 'Typen op Niveau' };
+const PAKKET = { combi: { naam: 'Rekenen + Taal', apps: ['rekenen', 'taal'] }, rekenen: { naam: 'Alleen Rekenen', apps: ['rekenen'] }, taal: { naam: 'Alleen Taal', apps: ['taal'] }, woordjes: { naam: 'Alleen Woordjes', apps: ['woordjes'] }, engels: { naam: 'Alleen Engels', apps: ['engels'] }, geschiedenis: { naam: 'Alleen Geschiedenis', apps: ['geschiedenis'] }, topo: { naam: 'Alleen Topo', apps: ['topo'] }, typen: { naam: 'Alleen Typen', apps: ['typen'] } };
+// extra modules bij een pakket (de prijs komt van de server)
+const EXTRA_NAAM = { woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', typen: 'Typen op Niveau' };
+const EXTRA_INFO = {
+  woordjes: { kort: 'Woordjes', uitleg: 'Woordjes Engels, Duits, Frans en Spaans leren voor de middelbare school', bewaard: 'De woordenlijsten blijven bewaard als u het later weer aanzet.' },
+  engels:   { kort: 'Engels', uitleg: 'Engels luisteren, lezen, grammatica en spreken op het eigen niveau, van groep 3 tot het eindexamen', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
+  geschiedenis: { kort: 'Geschiedenis', uitleg: 'De tien tijdvakken en de Canon van Nederland, van groep 5 tot klas 3', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
+  topo: { kort: 'Topo', uitleg: 'Topografie van Nederland, Europa en de wereld op een echte kaart, van groep 4 tot de brugklas', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
+  typen: { kort: 'Typen', uitleg: 'Blind typen met tien vingers, van de thuisrij tot het typdiploma, van groep 5 tot de brugklas', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
+};
 const PER = { maand: 'per maand', jaar: 'per jaar' };
 let ST = null, KIND_BEWERK = null;
 // de keuze van de prijzenpagina (pakket en termijn) onthouden we tot het aanmelden klaar is
@@ -14,6 +23,7 @@ const KEUZE = (() => {
   if (PAKKET[q.get('pakket')]) k.pakket = q.get('pakket');
   if (PER[q.get('plan')]) k.plan = q.get('plan');
   if (/^[1-4]$/.test(q.get('n') || '')) k.n = +q.get('n');
+  if (q.has('extra')) k.extra = q.get('extra').split(',').filter(x => EXTRA_NAAM[x]);
   try { sessionStorage.setItem('opniveau-keuze', JSON.stringify(k)); } catch (e) {}
   return k;
 })();
@@ -33,6 +43,7 @@ async function laad() {
     for (const r of [kin, vg, ap]) if (r.error) throw r.error;
     ST = { st, kinderen: kin.data, voortgang: vg.data, apparaten: ap.data };
     tekenStappen(); tekenAbonnement(); tekenKinderen();
+    $('#weekmail').checked = st.weekmail !== false;
   } catch (e) { melding(e.message, true); }
 }
 
@@ -57,6 +68,9 @@ const STATUS = {
   proef: ['Gratis proefweek', 'ok'], actief: ['Actief', 'ok'], achterstand: ['Betaling mislukt', 'let'],
   opgezegd: ['Opgezegd', 'let'], beeindigd: ['Gestopt', 'uit'], wacht_op_betaling: ['Wacht op betaling', 'let'],
 };
+const extraVan = ab => (ab && Array.isArray(ab.extra) ? ab.extra : []).filter(x => EXTRA_NAAM[x] && x !== ab.pakket);
+// welke apps horen bij het abonnement (pakket + extra's)
+const appsVan = ab => ab ? (PAKKET[ab.pakket] || PAKKET.combi).apps.concat(extraVan(ab)) : [];
 const kinderTekst = n => n === 1 ? '1 kind' : n + ' kinderen';
 function tekenAbonnement() {
   const { st } = ST, ab = st.abonnement, el = $('#abonnement'), p = st.prijzen, n = Math.max(1, ST.kinderen.length);
@@ -65,8 +79,9 @@ function tekenAbonnement() {
   if (ab && ab.status !== 'beeindigd') {
     const [t, k] = STATUS[ab.status] || [ab.status, ''];
     const pk = PAKKET[ab.pakket] ? ab.pakket : 'combi', per = PER[ab.plan] || '';
-    const bedrag = ab.bedrag ? euro(ab.bedrag) : euroC(gezinsprijs(pk, ab.plan, n, p.pakketten ? p : TARIEVEN).totaal);
-    h += `<p class="rij"><span class="status ${k}">${esc(t)}</span><span><b>${PAKKET[pk].naam}</b> · ${bedrag} ${per} voor ${kinderTekst(ST.kinderen.length || 1)}</span></p>`;
+    const ex = extraVan(ab);
+    const bedrag = ab.bedrag ? euro(ab.bedrag) : euroC(gezinsprijs(pk, ab.plan, n, p.pakketten ? p : TARIEVEN, ex).totaal);
+    h += `<p class="rij"><span class="status ${k}">${esc(t)}</span><span><b>${PAKKET[pk].naam}${ex.map(x => ' + ' + EXTRA_NAAM[x].replace(' op Niveau', '')).join('')}</b> · ${bedrag} ${per} voor ${kinderTekst(ST.kinderen.length || 1)}</span></p>`;
     if (ab.status === 'proef') h += `<p>Uw gratis proefweek loopt tot en met <b>${datum(ab.proef_eind)}</b>. Daarna wordt ${bedrag} ${per} automatisch afgeschreven. Zegt u voor die datum op, dan betaalt u niets.</p>`;
     if (ab.status === 'actief') h += `<p>Betaald tot ${datum(ab.betaald_tot)}. Daarna wordt het automatisch verlengd.</p>`;
     if (ab.status === 'achterstand') h += st.toegang.ok
@@ -75,18 +90,26 @@ function tekenAbonnement() {
     if (ab.status === 'opgezegd') h += st.toegang.ok ? `<p>U heeft opgezegd. Uw kinderen kunnen oefenen tot en met ${datum(ab.betaald_tot)}.</p>` : '<p>Uw abonnement is gestopt.</p>';
     if (ab.status === 'wacht_op_betaling') h += '<p class="concept" aria-live="polite"><b>Even geduld, we controleren uw betaling.</b> Deze pagina werkt zichzelf bij zodra de betaling binnen is; dat duurt meestal een paar seconden. U hoeft niets te doen. <button class="knop zacht klein" id="vernieuw">Nu controleren</button></p>';
     if (loopt) h += `<p class="klein zacht">Voegt u een kind toe of haalt u er een weg, dan past het bedrag zich aan vanaf de volgende afschrijving (2e kind 40% korting, 3e 50%, 4e 60%).</p>`;
+    // Woordjes, Engels, Geschiedenis of Topo op Niveau erbij nemen of stoppen (niet bij het pakket van die app zelf)
+    if (loopt) for (const x of Object.keys(EXTRA_INFO)) if (pk !== x && p.extra && p.extra[x] && (zichtbaar(x) || ex.includes(x))) {
+      const aan = ex.includes(x), plus = euroC(gezinsprijs(pk, ab.plan, n, p, [x]).totaal - gezinsprijs(pk, ab.plan, n, p).totaal), I = EXTRA_INFO[x];
+      h += aan
+        ? `<p class="klein"><b>${EXTRA_NAAM[x]}</b> staat aan. <button class="knop zacht klein extraKnop" data-module="${x}" data-aan="0">${I.kort} stoppen</button><br><span class="zacht">Stopt u, dan is de volgende afschrijving ${plus} lager.</span></p>`
+        : `<p class="klein"><b>${EXTRA_NAAM[x]} erbij?</b> ${I.uitleg}, voor ${plus} ${per} extra. <button class="knop zacht klein extraKnop" data-module="${x}" data-aan="1">${I.kort} erbij nemen</button><br><span class="zacht">U kunt het meteen gebruiken; het extra bedrag gaat mee vanaf de volgende afschrijving.</span></p>`;
+    }
     if (loopt) h += `<details><summary>Abonnement opzeggen</summary><p>${ab.plan === 'jaar'
       ? 'U kunt altijd opzeggen. Het jaar wordt dan niet verlengd. Het jaarbedrag wordt niet terugbetaald; uw kinderen houden toegang tot het einde van het betaalde jaar.'
       : 'U houdt toegang tot het einde van de periode die u al betaald heeft. Daarna wordt er niets meer afgeschreven.'}</p><p><button class="knop zacht klein" id="opzeggen">Abonnement opzeggen</button></p></details>`;
   }
   if (!loopt || ab.status === 'achterstand') {
     const proef = st.proefMogelijk, geenKind = !ST.kinderen.length;
-    const kPakket = (ab && ab.status === 'achterstand' && ab.pakket) || KEUZE.pakket || 'combi', kPlan = (ab && ab.status === 'achterstand' && ab.plan) || KEUZE.plan || 'maand';
+    const kPakket = [(ab && ab.status === 'achterstand' && ab.pakket) || KEUZE.pakket || 'combi'].map(x => zichtbaar(x) || (ab && ab.status === 'achterstand') ? x : 'combi')[0], kPlan = (ab && ab.status === 'achterstand' && ab.plan) || KEUZE.plan || 'maand';
     const prijsVan = (id, plan) => euroC(gezinsprijs(id, plan, n, p).totaal);
     h += `<p>${proef ? `<b>Probeer het ${p.proef.dagen} dagen gratis.</b> Kies wat er daarna gebeurt:` : 'Kies uw abonnement:'}</p>
       ${geenKind ? '<p class="concept">Voeg eerst hieronder bij "Kinderen" uw kind toe. Daarna kunt u starten.</p>' : ''}
       <p class="label">Pakket <span class="zacht klein">(prijs voor ${kinderTekst(n)}${n > 1 ? ', met gezinskorting' : ''})</span></p>
-      ${Object.entries(PAKKET).map(([id, x]) => `<label class="vink"><input type="radio" name="pakket" value="${id}" ${id === kPakket ? 'checked' : ''}> <span><b>${x.naam}</b>: ${prijsVan(id, 'maand')} per maand of ${prijsVan(id, 'jaar')} per jaar${id === 'combi' ? ' <span class="status ok">voordeligst</span>' : ''}</span></label>`).join('')}
+      ${Object.entries(PAKKET).filter(([id]) => p.pakketten && p.pakketten[id] && zichtbaar(id)).map(([id, x]) => `<label class="vink"><input type="radio" name="pakket" value="${id}" ${id === kPakket ? 'checked' : ''}> <span><b>${x.naam}</b>: ${prijsVan(id, 'maand')} per maand of ${prijsVan(id, 'jaar')} per jaar${id === 'combi' ? ' <span class="status ok">voordeligst</span>' : ''}</span></label>`).join('')}
+      ${Object.keys(EXTRA_INFO).filter(x => p.extra && p.extra[x] && zichtbaar(x)).map(x => `<label class="vink extraRij${kPakket === x ? ' verborgen' : ''}" data-module="${x}"><input type="checkbox" class="vExtra" value="${x}" ${(KEUZE.extra || (ab && ab.status === 'achterstand' ? extraVan(ab) : [])).includes(x) ? 'checked' : ''}> <span><b>${EXTRA_NAAM[x]} erbij</b>: ${euroC(gezinsprijs('combi', 'maand', n, p, [x]).totaal - gezinsprijs('combi', 'maand', n, p).totaal)} per maand of ${euroC(gezinsprijs('combi', 'jaar', n, p, [x]).totaal - gezinsprijs('combi', 'jaar', n, p).totaal)} per jaar extra. <span class="zacht klein">${EXTRA_INFO[x].uitleg}.</span></span></label>`).join('')}
       <p class="label">Betalen</p>
       <label class="vink"><input type="radio" name="plan" value="maand" ${kPlan === 'maand' ? 'checked' : ''}> <span><b>Per maand</b>, elke maand opzegbaar</span></label>
       <label class="vink"><input type="radio" name="plan" value="jaar" ${kPlan === 'jaar' ? 'checked' : ''}> <span><b>Per jaar</b>, voordeliger. Opzeggen kan altijd, maar het betaalde jaarbedrag wordt niet terugbetaald.</span></label>
@@ -97,6 +120,8 @@ function tekenAbonnement() {
   }
   el.innerHTML = h;
   const k = $('#startKnop'); if (k) k.onclick = start;
+  for (const xk of el.querySelectorAll('.extraKnop')) xk.onclick = wisselExtra;
+  for (const r of el.querySelectorAll('input[name=pakket]')) r.onchange = () => { for (const x of el.querySelectorAll('.extraRij')) x.classList.toggle('verborgen', r.value === x.dataset.module); };
   const o = $('#opzeggen'); if (o) o.onclick = opzeggen;
   const v = $('#vernieuw'); if (v) v.onclick = laad;
 }
@@ -105,9 +130,21 @@ async function start(e) {
   e.target.disabled = true;
   try {
     const plan = document.querySelector('input[name=plan]:checked').value, pakket = document.querySelector('input[name=pakket]:checked').value;
-    const j = await functie('ouder', { actie: 'start', pakket, plan, akkoord: ST.st.voorwaarden, directStarten: true });
+    const extra = [...document.querySelectorAll('.vExtra')].filter(v => v.checked && v.value !== pakket).map(v => v.value).sort();
+    const j = await functie('ouder', { actie: 'start', pakket, plan, extra, akkoord: ST.st.voorwaarden, directStarten: true });
     if (!/^https:\/\/([a-z0-9-]+\.)*mollie\.com\//.test(j.betaalUrl)) throw new Error('Onverwachte betaallink');
     location.href = j.betaalUrl;
+  } catch (err) { e.target.disabled = false; melding(err.message, true); }
+}
+async function wisselExtra(e) {
+  const aan = e.target.dataset.aan === '1', module = e.target.dataset.module;
+  if (!EXTRA_INFO[module]) return;
+  if (!aan && !confirm(`${EXTRA_NAAM[module]} stoppen? ${EXTRA_INFO[module].bewaard}`)) return;
+  e.target.disabled = true;
+  try {
+    await functie('ouder', { actie: 'extra', module, aan });
+    melding(aan ? `${EXTRA_NAAM[module]} staat aan. Koppel hieronder het apparaat van uw kind.` : `${EXTRA_NAAM[module]} is gestopt.`);
+    await laad();
   } catch (err) { e.target.disabled = false; melding(err.message, true); }
 }
 async function opzeggen(e) {
@@ -118,8 +155,14 @@ async function opzeggen(e) {
 }
 
 // ---------- kinderen ----------
-function samenvatting(s) {
+function samenvatting(s, app) {
   if (!s) return 'nog niet geoefend';
+  if (app === 'woordjes') {
+    const lijsten = Object.values(s.lijsten || {}).filter(l => l && !l.weg), weken = Object.keys(s.week || {}).sort(), wk = weken.length ? s.week[weken.at(-1)] : null;
+    const proef = Array.isArray(s.proef) && s.proef.length ? s.proef[s.proef.length - 1] : null;
+    return [lijsten.length === 1 ? '1 woordenlijst' : lijsten.length + ' woordenlijsten', (wk ? wk.aantal || 0 : 0) + ' woordjes geoefend in de laatste week',
+      proef && proef.cijfer ? 'laatste proefoverhoring ' + String(proef.cijfer).replace('.', ',') : 'nog geen proefoverhoring'].join(' · ');
+  }
   const weken = Object.keys(s.week || {}).sort(), dezeWeek = weken.length ? Math.round((s.week[weken.at(-1)] || 0) / 60) : 0;
   return [s.niv ? 'niveau ' + s.niv : 'instaptoets nog niet gedaan', (s.aantal || 0) + ' opgaven', dezeWeek + ' min. in de laatste week'].join(' · ');
 }
@@ -127,10 +170,12 @@ function tekenKinderen() {
   const { kinderen, voortgang, apparaten, st } = ST, el = $('#kinderen');
   if (!kinderen.length) { el.innerHTML = '<p class="zacht">Nog geen kinderen toegevoegd.</p>'; return; }
   el.innerHTML = kinderen.map(k => {
-    const apps = ['rekenen', 'taal'].map(a => {
+    // apps van het abonnement, plus apps waarin het kind al eerder oefende
+    const inAbo = appsVan(st.abonnement), getoond = Object.keys(APPNAAM).filter(a => (inAbo.length ? inAbo : ['rekenen', 'taal']).includes(a) || voortgang.some(x => x.kind_id === k.id && x.app === a));
+    const apps = getoond.map(a => {
       const v = voortgang.find(x => x.kind_id === k.id && x.app === a);
-      return `<p class="klein"><b>${APPNAAM[a]}:</b> ${esc(samenvatting(v && v.staat))}${v ? ' · laatst ' + datum(v.bijgewerkt) : ''}
-        ${st.toegang.ok && (PAKKET[(st.abonnement || {}).pakket] || PAKKET.combi).apps.includes(a) ? `<button class="knop zacht klein" data-koppel="${esc(k.id)}" data-app="${a}">Koppel apparaat</button>` : ''}</p>`;
+      return `<p class="klein"><b>${APPNAAM[a]}:</b> ${esc(samenvatting(v && v.staat, a))}${v ? ' · laatst ' + datum(v.bijgewerkt) : ''}
+        ${st.toegang.ok && inAbo.includes(a) ? `<button class="knop zacht klein" data-koppel="${esc(k.id)}" data-app="${a}">Koppel apparaat</button>` : ''}</p>`;
     }).join('');
     const ap = apparaten.filter(a => a.kind_id === k.id).map(a => `<li>${esc(a.omschrijving)} · gekoppeld ${datum(a.aangemaakt)}${a.laatst_gezien ? ' · laatst gebruikt ' + datum(a.laatst_gezien) : ''} <button class="knop zacht klein" data-intrek="${esc(a.id)}">Ontkoppelen</button></li>`).join('');
     return `<div class="kaart"><div class="rij"><h3 class="ruimte m0">${esc(k.naam)} <span class="zacht klein">${esc(k.groep)}</span></h3>
@@ -199,6 +244,11 @@ async function exporteer() {
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   } catch (e) { melding(e.message, true); }
 }
+async function weekmailZetten() {
+  const aan = $('#weekmail').checked;
+  try { await functie('ouder', { actie: 'weekmail', aan }); melding(aan ? 'U krijgt voortaan elke week een overzicht.' : 'U krijgt geen weekoverzicht meer.'); }
+  catch (e) { $('#weekmail').checked = !aan; melding(e.message, true); }
+}
 async function verwijder() {
   if ($('#bevestig').value.trim() !== 'VERWIJDER') return melding('Typ VERWIJDER om te bevestigen.', true);
   try { await functie('ouder', { actie: 'verwijderen', bevestig: 'VERWIJDER' }); await sb.auth.signOut(); alert('Uw account en alle gegevens zijn verwijderd.'); location.href = './'; }
@@ -212,7 +262,7 @@ async function verwijder() {
   const aanmelden = new URLSearchParams(location.search).has('aanmelden');
   $('#inlogKop').textContent = aanmelden ? 'Aanmelden' : 'Inloggen';
   toon('#aanmeldUitleg', aanmelden); toon('#aanmeldVervolg', aanmelden); toon('#inlogUitleg', !aanmelden);
-  if (KEUZE.pakket) $('#gekozen').textContent = `Uw keuze: ${PAKKET[KEUZE.pakket].naam}, ${PER[KEUZE.plan || 'maand']}. U kunt dit straks nog wijzigen.`;
+  if (KEUZE.pakket) $('#gekozen').textContent = `Uw keuze: ${PAKKET[KEUZE.pakket].naam}${(KEUZE.extra || []).filter(x => x !== KEUZE.pakket).map(x => ' + ' + EXTRA_INFO[x].kort).join('')}, ${PER[KEUZE.plan || 'maand']}. U kunt dit straks nog wijzigen.`;
   $('#wissel').innerHTML = aanmelden ? 'Heeft u al een account? <a href="account.html">Inloggen</a>' : 'Nog geen account? <a href="account.html?aanmelden=1">Aanmelden</a> (eerst 7 dagen gratis)';
   inlogFormulier(laad);
   $('#uitlog').onclick = async () => { await sb.auth.signOut(); location.reload(); };
@@ -220,6 +270,7 @@ async function verwijder() {
   $('#kindAnnuleer').onclick = () => toon('#fKind', false);
   $('#fKind').addEventListener('submit', bewaarKind);
   $('#export').onclick = exporteer;
+  $('#weekmail').onchange = weekmailZetten;
   $('#verwijder').onclick = verwijder;
   $('#kpSluit').onclick = () => { $('#koppelKaart').hidden = true; clearInterval(klok); };
   $('#kpKopieer').onclick = () => navigator.clipboard.writeText($('#kpLink').href).then(() => melding('Link gekopieerd.'));
