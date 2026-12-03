@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Ouderportaal · Taal en Rekenen op Niveau</title>
-<link rel="stylesheet" href="stijl.css?v=2">
+<link rel="stylesheet" href="stijl.css?v=3">
 <link rel="icon" href="huisstijl/logo/icoon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0C1D48">
 </head>
@@ -35,6 +35,7 @@
           <label class="pakket app-o" data-toon="topo"><input type="radio" name="kPakket" value="topo"><span><b>Alleen Topo</b><span class="prijs" data-prijs="topo"></span><span class="zacht klein">Topo op Niveau (groep 4 tot de brugklas)</span></span></label>
           <label class="pakket app-ty" data-toon="typen"><input type="radio" name="kPakket" value="typen"><span><b>Alleen Typen</b><span class="prijs" data-prijs="typen"></span><span class="zacht klein">Typen op Niveau (groep 5 tot de brugklas)</span></span></label>
           <label class="pakket app-nt" data-toon="natuur"><input type="radio" name="kPakket" value="natuur"><span><b>Alleen Natuur &amp; Techniek</b><span class="prijs" data-prijs="natuur"></span><span class="zacht klein">Natuur &amp; Techniek op Niveau (groep 3 tot klas 3)</span></span></label>
+          <label class="pakket app-b" data-toon="burgerschap"><input type="radio" name="kPakket" value="burgerschap"><span><b>Alleen Burgerschap</b><span class="prijs" data-prijs="burgerschap"></span><span class="zacht klein">Burgerschap op Niveau (groep 5 tot maatschappijleer)</span></span></label>
         </div>
         <label class="vink mt1" id="kExtraRij" data-toon="woordjes"><input type="checkbox" name="kExtra" value="woordjes"> <span><b>Woordjes op Niveau erbij</b> <span class="zacht klein" id="kExtraPrijs" data-extraprijs></span><br><span class="zacht klein">Woordjes Engels, Duits, Frans en Spaans leren voor de middelbare school.</span></span></label>
         <label class="vink mt1" id="kExtraRijEngels" data-toon="engels"><input type="checkbox" name="kExtra" value="engels"> <span><b>Engels op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Engels luisteren, lezen, grammatica en spreken op het eigen niveau, van groep 3 tot het eindexamen.</span></span></label>
@@ -42,6 +43,7 @@
         <label class="vink mt1" id="kExtraRijTopo" data-toon="topo"><input type="checkbox" name="kExtra" value="topo"> <span><b>Topo op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Topografie van Nederland, Europa en de wereld op een echte kaart, van groep 4 tot de brugklas.</span></span></label>
         <label class="vink mt1" id="kExtraRijTypen" data-toon="typen"><input type="checkbox" name="kExtra" value="typen"> <span><b>Typen op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Blind typen met tien vingers, van de thuisrij tot het typdiploma, van groep 5 tot de brugklas.</span></span></label>
         <label class="vink mt1" id="kExtraRijNatuur" data-toon="natuur"><input type="checkbox" name="kExtra" value="natuur"> <span><b>Natuur &amp; Techniek op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Lichaam, dieren en planten, stoffen, energie, aarde en techniek, met proefjes</span></span></label>
+        <label class="vink mt1" id="kExtraRijBurgerschap" data-toon="burgerschap"><input type="checkbox" name="kExtra" value="burgerschap"> <span><b>Burgerschap op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Democratie, rechtsstaat, grondrechten, samenleven, geld en mediawijsheid, van groep 5 tot maatschappijleer.</span></span></label>
         <h2 class="stapkop mt2"><b>2</b> Per maand of per jaar</h2>
         <div class="schakel" role="radiogroup" aria-label="Betalen">
           <label><input type="radio" name="kPlan" value="maand" checked><span>Per maand</span></label>
@@ -112,13 +114,13 @@
       <p>Open <b id="kpApp"></b> op de iPad of laptop van uw kind en kies <b>"Thuis met ouderaccount"</b>. Vul deze code in:</p>
       <div class="code" id="kpCode"></div>
       <p class="klein zacht">Of open deze link op het apparaat van uw kind: <a id="kpLink" href="#" rel="noopener"></a></p>
+      <p class="klein"><b>Op een iPad of iPhone:</b> zet de app eerst op het beginscherm (Safari, deel-icoon, <b>Zet op beginscherm</b>) en typ de code daarna in de app op het beginscherm. De app op het beginscherm heeft een eigen geheugen, los van Safari; zo hoeft u maar één keer te koppelen. Opent u de link op de iPad, dan legt de app dit ook uit.</p>
       <p class="klein zacht" id="kpGeldig" aria-live="polite">De code werkt één keer en is 15 minuten geldig.</p>
       <p class="rij"><button class="knop zacht klein" id="kpNieuw">Andere code maken</button><button class="knop zacht klein" id="kpKopieer">Link kopiëren</button><button class="knop zacht klein" id="kpSluit">Sluiten</button></p>
     </div>
 
     <div class="kaart">
       <h2>Uw gegevens</h2>
-      <p><label class="vink"><input type="checkbox" id="weekmail"> <span>Stuur mij elke week een kort overzicht van wat mijn kinderen geoefend hebben</span></label></p>
       <p class="rij"><button class="knop zacht klein" id="export">Download al mijn gegevens</button>
         <a class="knop zacht klein" href="privacy.html">Privacyverklaring</a></p>
       <details><summary>Account verwijderen</summary>
@@ -134,7 +136,7 @@
 <script src="vendor/supabase-2.49.4.js"></script>
 <script src="js/gedeeld.js"></script>
 <script src="js/tarieven.js"></script><script src="js/toon.js"></script>
-<script src="js/portaal.js"></script>
+<script src="js/portaal.js?v=3"></script>
 <script src="js/prijzen.js"></script>
 </body>
 </html>
