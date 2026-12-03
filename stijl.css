@@ -147,3 +147,10 @@ footer:before{content:"";display:block;width:100%;height:14px;background:url(hui
 footer a{color:#DCE3F5}
 footer .voetmerk{height:30px;width:auto}
 @media (max-width:700px){.banner .golf{opacity:.3;width:80%}header.top .merk img{height:38px}}
+/* Socialemediaknoppen in de voettekst (js/sociaal.js); overal hetzelfde: ronde knop, rustige lichte kleur op navy */
+.on-sociaal{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.on-sociaal a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid rgba(220,227,245,.35);color:#DCE3F5;text-decoration:none;transition:background-color .15s,border-color .15s}
+.on-sociaal a:hover{background:rgba(255,255,255,.12);border-color:rgba(220,227,245,.75);color:#fff}
+.on-sociaal a:focus-visible{outline:2px solid #F7C948;outline-offset:2px}
+.on-sociaal svg{display:block;width:18px;height:18px}
+@media print{.on-sociaal{display:none}}
