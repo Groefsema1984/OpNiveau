@@ -165,7 +165,15 @@ async function startLt() {
   const lib = process.env.LT_LIB || path.join(HIER, 'lt', 'lib');
   if (!fs.existsSync(lib)) {
     console.log('LanguageTool ophalen (eenmalig, via Maven)…');
-    await new Promise((res, rej) => spawn('mvn', ['-q', '-f', path.join(HIER, 'lt-pom.xml'), 'dependency:copy-dependencies', `-DoutputDirectory=${lib}`], { stdio: 'inherit' }).on('exit', c => c ? rej(new Error('mvn mislukt')) : res()));
+    // Maven Central hapert soms even: tot drie keer proberen, met de plugin volledig benoemd
+    const mvn = () => new Promise(res => spawn('mvn', ['-q', '-B', '-Dmaven.wagon.http.retryHandler.count=3', '-f', path.join(HIER, 'lt-pom.xml'),
+      'org.apache.maven.plugins:maven-dependency-plugin:3.8.1:copy-dependencies', `-DoutputDirectory=${lib}`], { stdio: 'inherit' }).on('exit', c => res(c === 0)));
+    let gelukt = false;
+    for (let poging = 1; poging <= 3 && !gelukt; poging++) {
+      gelukt = await mvn();
+      if (!gelukt) { fs.rmSync(lib, { recursive: true, force: true }); if (poging < 3) { console.log(`Maven mislukt, opnieuw (poging ${poging + 1} van 3)…`); await new Promise(r => setTimeout(r, 15000)); } }
+    }
+    if (!gelukt) throw new Error('LanguageTool ophalen via Maven mislukt (3 pogingen)');
   }
   const p = spawn('java', ['-cp', path.join(lib, '*'), 'org.languagetool.server.HTTPServer', '--port', new URL(LT).port || '8081'], { stdio: 'ignore' });
   for (let i = 0; i < 90; i++) { if (await ltLeeft()) return p; await new Promise(r => setTimeout(r, 1000)); }
