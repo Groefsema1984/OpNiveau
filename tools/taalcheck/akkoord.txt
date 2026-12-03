@@ -1,0 +1,10 @@
+# Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
+# Elke regel: regel | gemarkeerd woord | tekst
+MORFOLOGIK_RULE_NL_NL | Brevo | Brevo (Sendinblue SAS, Parijs, Frankrijk) voor het versturen van inlogcodes, servers in de EU.
+MORFOLOGIK_RULE_NL_NL | Eikepage | Aan: Op Niveau, Eikepage 14, 1906 DT Limmen, info@taalenrekenenopniveau.nl
+MORFOLOGIK_RULE_NL_NL | Eikepage | Eikepage 14, 1906 DT Limmen
+MORFOLOGIK_RULE_NL_NL | Mollie-kenmerk | Abonnement en betalingen (bedrag, datum, Mollie-kenmerk)
+MORFOLOGIK_RULE_NL_NL | Sendinblue | Brevo (Sendinblue SAS, Parijs, Frankrijk) voor het versturen van inlogcodes, servers in de EU.
+MORFOLOGIK_RULE_NL_NL | Supabase | Supabase (database en inloggen), servers in Dublin, Ierland (EU). Verwerkersovereenkomst afgesloten.
+MORFOLOGIK_RULE_NL_NL | dagengratis | Eerste 7 dagengratis
+NL_CHECKCASE_ALGEMENE_VOORWAARDEN | Algemene voorwaarden | Privacyverklaring · Algemene voorwaarden
