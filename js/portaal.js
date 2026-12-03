@@ -90,7 +90,7 @@ function tekenAbonnement() {
       : '<p><b>De laatste betaling is niet gelukt</b>, daarom is het oefenen gepauzeerd. De voortgang van uw kinderen is bewaard. Betaal hieronder met iDEAL en ze kunnen direct verder.</p>';
     if (ab.status === 'opgezegd') h += st.toegang.ok ? `<p>U heeft opgezegd. Uw kinderen kunnen oefenen tot en met ${datum(ab.betaald_tot)}.</p>` : '<p>Uw abonnement is gestopt.</p>';
     if (ab.status === 'wacht_op_betaling') h += '<p class="concept" aria-live="polite"><b>Even geduld, we controleren uw betaling.</b> Deze pagina werkt zichzelf bij zodra de betaling binnen is; dat duurt meestal een paar seconden. U hoeft niets te doen. <button class="knop zacht klein" id="vernieuw">Nu controleren</button></p>';
-    if (loopt) h += `<p class="klein zacht">Voegt u een kind toe of haalt u er een weg, dan past het bedrag zich aan vanaf de volgende afschrijving (2e kind 40% korting, 3e 50%, 4e 60%).</p>`;
+    if (loopt) h += `<p class="klein zacht">Voegt u een kind toe of haalt u er een weg, dan past het bedrag zich aan vanaf de volgende afschrijving (2e kind 20% korting, 3e 30%, 4e 40%).</p>`;
     // Woordjes, Engels, Geschiedenis of Topo op Niveau erbij nemen of stoppen (niet bij het pakket van die app zelf)
     if (loopt) for (const x of Object.keys(EXTRA_INFO)) if (pk !== x && p.extra && p.extra[x] && (zichtbaar(x) || ex.includes(x))) {
       const aan = ex.includes(x), plus = euroC(gezinsprijs(pk, ab.plan, n, p, [x]).totaal - gezinsprijs(pk, ab.plan, n, p).totaal), I = EXTRA_INFO[x];
