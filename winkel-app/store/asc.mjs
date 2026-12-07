@@ -54,7 +54,8 @@ try {
   const sla = new Set(['kidsAgeBand', 'ageRatingOverride', 'ageRatingOverrideV2', 'koreaAgeRatingOverride', 'developerAgeRatingInfoUrl']);
   const ENUM = new Set(['alcoholTobaccoOrDrugUseOrReferences','contests','gamblingSimulated','gunsOrOtherWeapons','medicalOrTreatmentInformation','profanityOrCrudeHumor','sexualContentGraphicAndNudity','sexualContentOrNudity','horrorOrFearThemes','matureOrSuggestiveThemes','violenceCartoonOrFantasy','violenceRealistic','violenceRealisticProlongedGraphicOrSadistic']);
   const attrs = {};
-  for (const k of Object.keys(decl.attributes)) if (!sla.has(k)) attrs[k] = ENUM.has(k) ? 'NONE' : false;
+  const BOOL = ['advertising','ageAssurance','gambling','healthOrWellnessTopics','lootBox','messagingAndChat','parentalControls','socialMedia','unrestrictedWebAccess','userGeneratedContent','datingAndRelationships','sharedLocation'];
+  for (const k of Object.keys(decl.attributes)) { if (ENUM.has(k)) attrs[k] = 'NONE'; else if (BOOL.includes(k)) attrs[k] = false; }
   await api('PATCH', '/v1/ageRatingDeclarations/' + decl.id, { data: { type: 'ageRatingDeclarations', id: decl.id, attributes: attrs } });
   ok('leeftijd: ' + Object.keys(attrs).length + ' vragen op nee/geen');
 } catch (e) { fout('leeftijd', e); }
