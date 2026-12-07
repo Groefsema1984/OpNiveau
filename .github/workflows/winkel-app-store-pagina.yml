@@ -1,0 +1,18 @@
+name: Winkel-app App Store-pagina invullen
+# Start: verhoog het nummer in winkel-app/store/asc-run.txt en push.
+on:
+  push:
+    paths: ['winkel-app/store/asc-run.txt']
+  workflow_dispatch:
+jobs:
+  pagina:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node winkel-app/store/asc.mjs
+        env:
+          ASC_KEY: ${{ secrets.APPLE_API_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          ASC_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
