@@ -62,6 +62,11 @@ jobs:
         run: |
           set -o pipefail
           UUID=$(cat "$RUNNER_TEMP/sleutel/profiel-uuid.txt")
+          PROF="$HOME/Library/MobileDevice/Provisioning Profiles/$UUID.mobileprovision"
+          security cms -D -i "$PROF" > "$RUNNER_TEMP/prof.plist"
+          TEAM=$(plutil -extract TeamIdentifier.0 raw "$RUNNER_TEMP/prof.plist")
+          GEHEIM='${{ secrets.APPLE_TEAM_ID }}'
+          [ "$TEAM" = "$GEHEIM" ] && echo "Team ID klopt" || echo "LET OP: geheim APPLE_TEAM_ID wijkt af van het echte Team ID (lengte ${#GEHEIM}); ik gebruik het echte"
           cat > "$RUNNER_TEMP/export.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -70,7 +75,7 @@ jobs:
             <key>destination</key><string>export</string>
             <key>signingStyle</key><string>manual</string>
             <key>signingCertificate</key><string>Apple Distribution</string>
-            <key>teamID</key><string>${{ secrets.APPLE_TEAM_ID }}</string>
+            <key>teamID</key><string>$TEAM</string>
             <key>provisioningProfiles</key><dict><key>nl.opniveau.app</key><string>$UUID</string></dict>
             <key>uploadSymbols</key><true/>
           </dict></plist>
