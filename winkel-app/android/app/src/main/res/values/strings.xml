@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Op Niveau</string>
+    <string name="title_activity_main">Op Niveau</string>
+    <string name="package_name">nl.opniveau.app</string>
+    <string name="custom_url_scheme">nl.opniveau.app</string>
+</resources>

@@ -1,0 +1,19 @@
+{
+  "name": "op-niveau-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Op Niveau voor App Store en Google Play (Capacitor-schil rond het startscherm van op-niveau.nl/app)",
+  "scripts": {
+    "www": "node scripts/maak-www.mjs",
+    "android": "npm run www && npx cap add android && npx cap sync android",
+    "ios": "npm run www && npx cap add ios && npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.1.0",
+    "@capacitor/core": "9.1.0",
+    "@capacitor/ios": "9.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.1.0"
+  }
+}

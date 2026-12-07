@@ -1,0 +1,39 @@
+name: Winkel-app bouwen
+on:
+  push:
+    paths: ['winkel-app/**', '.github/workflows/winkel-app.yml']
+  workflow_dispatch:
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: winkel-app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: Groefsema1984/doorsturen-op-niveau, ref: claude/project-thread-jfgxyj, path: bron }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: BRON=../bron node scripts/maak-www.mjs && npx cap sync android
+      - run: cd android && ./gradlew --no-daemon assembleDebug bundleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: |
+            winkel-app/android/app/build/outputs/apk/debug/*.apk
+            winkel-app/android/app/build/outputs/bundle/release/*.aab
+  ios:
+    runs-on: macos-latest
+    defaults: { run: { working-directory: winkel-app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: Groefsema1984/doorsturen-op-niveau, ref: claude/project-thread-jfgxyj, path: bron }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: BRON=../bron node scripts/maak-www.mjs && npx cap sync ios
+      - run: xcodebuild -version
+      - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -40

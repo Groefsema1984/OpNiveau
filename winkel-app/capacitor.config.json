@@ -1,0 +1,19 @@
+{
+  "appId": "nl.opniveau.app",
+  "appName": "Op Niveau",
+  "webDir": "www",
+  "appendUserAgent": "OpNiveauApp",
+  "backgroundColor": "#0C1D48",
+  "server": {
+    "allowNavigation": [
+      "op-niveau.nl",
+      "rekenenopniveau.nl",
+      "taal-op-niveau.nl",
+      "taalopniveau.nl",
+      "topoopniveau.nl",
+      "typenopniveau.nl"
+    ]
+  },
+  "ios": { "contentInset": "always", "scheme": "Op Niveau" },
+  "android": { "allowMixedContent": false }
+}
