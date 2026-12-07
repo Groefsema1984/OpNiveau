@@ -81,6 +81,8 @@ try {
   if (process.env.ASC_TEL) attrs.contactPhone = process.env.ASC_TEL;
   let det = null;
   try { det = (await api('GET', '/v1/appStoreVersions/' + v.id + '/appStoreReviewDetail')).data; } catch {}
+  // Bestaande notitie (met echte koppelcodes, alleen in App Store Connect) nooit overschrijven.
+  if (det && det.attributes && det.attributes.notes) { delete attrs.notes; delete attrs.contactFirstName; delete attrs.contactLastName; delete attrs.contactEmail; }
   if (det) await api('PATCH', '/v1/appStoreReviewDetails/' + det.id, { data: { type: 'appStoreReviewDetails', id: det.id, attributes: attrs } });
   else await api('POST', '/v1/appStoreReviewDetails', { data: { type: 'appStoreReviewDetails', attributes: attrs, relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: v.id } } } } });
   ok('notitie voor de keurder' + (attrs.contactPhone ? '' : ' (telefoon nog leeg)'));
