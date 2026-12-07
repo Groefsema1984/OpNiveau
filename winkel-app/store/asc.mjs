@@ -117,6 +117,15 @@ try {
     ok('beschikbaarheid: ' + terr.length + ' landen');
   }
 } catch (e) { fout('beschikbaarheid', e); }
+// China (vasteland) niet: Apple eist daar een veiligheidsbeoordeling en AIGC-verklaring
+try {
+  const av = (await api('GET', '/v1/apps/' + app.id + '/appAvailabilityV2')).data;
+  let url = '/v2/appAvailabilities/' + av.id + '/territoryAvailabilities?limit=200&include=territory', chn = null;
+  while (url && !chn) { const j = await api('GET', url); chn = j.data.find(t => t.relationships?.territory?.data?.id === 'CHN'); url = j.links?.next ? j.links.next.replace('https://api.appstoreconnect.apple.com', '') : null; }
+  if (!chn) ok('China staat niet in de lijst');
+  else if (chn.attributes.available === false) ok('China stond al uit');
+  else { await api('PATCH', '/v1/territoryAvailabilities/' + chn.id, { data: { type: 'territoryAvailabilities', id: chn.id, attributes: { available: false } } }); ok('China (vasteland) uitgezet'); }
+} catch (e) { fout('China uitzetten', e); }
 
 // 7. Stand builds
 try {
