@@ -1,11 +1,13 @@
 name: Winkel-app iOS naar TestFlight
-# Handmatig starten (Actions > deze workflow > Run workflow).
+# Start: verhoog het nummer in winkel-app/ios-upload.txt en push (of handmatig via Actions).
 # Geheimen (Sander vult ze zelf in, Settings > Secrets and variables > Actions):
 #   APPLE_API_KEY_P8  inhoud van AuthKey_XXXX.p8
 #   APPLE_API_KEY_ID  Key ID
 #   APPLE_API_ISSUER  Issuer ID
 #   APPLE_TEAM_ID     Team ID
 on:
+  push:
+    paths: ['winkel-app/ios-upload.txt']
   workflow_dispatch:
 jobs:
   ios:
