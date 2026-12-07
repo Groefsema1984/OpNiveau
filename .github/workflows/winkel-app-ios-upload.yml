@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 jobs:
   ios:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     defaults: { run: { working-directory: winkel-app } }
     steps:
       - uses: actions/checkout@v4
