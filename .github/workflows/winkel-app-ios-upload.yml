@@ -19,6 +19,13 @@ jobs:
         with: { repository: Groefsema1984/doorsturen-op-niveau, ref: claude/project-thread-jfgxyj, path: bron }
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
+      - name: Nieuwste Xcode kiezen (Apple eist iOS 26 SDK)
+        run: |
+          ls -d /Applications/Xcode*.app
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          test -n "$X" || { echo 'Geen Xcode 26 op deze Mac'; exit 1; }
+          sudo xcode-select -s "$X"
+          xcodebuild -version
       - run: npm ci
       - run: BRON=../bron node scripts/maak-www.mjs && npx cap sync ios
       - name: Sleutel klaarzetten
