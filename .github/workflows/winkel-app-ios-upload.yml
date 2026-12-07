@@ -1,0 +1,61 @@
+name: Winkel-app iOS naar TestFlight
+# Handmatig starten (Actions > deze workflow > Run workflow).
+# Geheimen (Sander vult ze zelf in, Settings > Secrets and variables > Actions):
+#   APPLE_API_KEY_P8  inhoud van AuthKey_XXXX.p8
+#   APPLE_API_KEY_ID  Key ID
+#   APPLE_API_ISSUER  Issuer ID
+#   APPLE_TEAM_ID     Team ID
+on:
+  workflow_dispatch:
+jobs:
+  ios:
+    runs-on: macos-latest
+    defaults: { run: { working-directory: winkel-app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: Groefsema1984/doorsturen-op-niveau, ref: claude/project-thread-jfgxyj, path: bron }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: BRON=../bron node scripts/maak-www.mjs && npx cap sync ios
+      - name: Sleutel klaarzetten
+        env: { P8: '${{ secrets.APPLE_API_KEY_P8 }}' }
+        run: |
+          test -n "$P8" || { echo "Geheim APPLE_API_KEY_P8 ontbreekt"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/sleutel"
+          printf '%s\n' "$P8" > "$RUNNER_TEMP/sleutel/AuthKey.p8"
+      - name: Archiveren (ondertekenen via Apple)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/sleutel/AuthKey.p8" \
+            -authenticationKeyID '${{ secrets.APPLE_API_KEY_ID }}' \
+            -authenticationKeyIssuerID '${{ secrets.APPLE_API_ISSUER }}' \
+            DEVELOPMENT_TEAM='${{ secrets.APPLE_TEAM_ID }}' CODE_SIGN_STYLE=Automatic \
+            CURRENT_PROJECT_VERSION='${{ github.run_number }}' \
+            archive | tail -40
+      - name: Uploaden naar App Store Connect (TestFlight)
+        run: |
+          cat > "$RUNNER_TEMP/export.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>${{ secrets.APPLE_TEAM_ID }}</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/sleutel/AuthKey.p8" \
+            -authenticationKeyID '${{ secrets.APPLE_API_KEY_ID }}' \
+            -authenticationKeyIssuerID '${{ secrets.APPLE_API_ISSUER }}' | tail -40
+      - name: Sleutel opruimen
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/sleutel"
