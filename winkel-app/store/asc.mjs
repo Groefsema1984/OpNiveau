@@ -52,19 +52,11 @@ try {
 try {
   const decl = (await api('GET', '/v1/appInfos/' + info.id + '/ageRatingDeclaration')).data;
   const sla = new Set(['kidsAgeBand', 'ageRatingOverride', 'ageRatingOverrideV2', 'koreaAgeRatingOverride', 'developerAgeRatingInfoUrl']);
-  const velden = Object.keys(decl.attributes).filter(k => !sla.has(k));
-  const gezet = {};
-  for (const k of velden) {
-    const huidig = decl.attributes[k];
-    const kandidaten = typeof huidig === 'boolean' ? [false] : typeof huidig === 'string' ? ['NONE'] : ['NONE', false];
-    for (const v of kandidaten) {
-      try {
-        await api('PATCH', '/v1/ageRatingDeclarations/' + decl.id, { data: { type: 'ageRatingDeclarations', id: decl.id, attributes: { [k]: v } } });
-        gezet[k] = v; break;
-      } catch (e) { if (v === kandidaten.at(-1)) console.log('  leeftijd: ' + k + ' niet gezet (' + e.message.split('->')[1] + ')'); }
-    }
-  }
-  ok('leeftijd: ' + Object.keys(gezet).length + ' van ' + velden.length + ' vragen op nee/geen');
+  const ENUM = new Set(['alcoholTobaccoOrDrugUseOrReferences','contests','gamblingSimulated','gunsOrOtherWeapons','medicalOrTreatmentInformation','profanityOrCrudeHumor','sexualContentGraphicAndNudity','sexualContentOrNudity','horrorOrFearThemes','matureOrSuggestiveThemes','violenceCartoonOrFantasy','violenceRealistic','violenceRealisticProlongedGraphicOrSadistic']);
+  const attrs = {};
+  for (const k of Object.keys(decl.attributes)) if (!sla.has(k)) attrs[k] = ENUM.has(k) ? 'NONE' : false;
+  await api('PATCH', '/v1/ageRatingDeclarations/' + decl.id, { data: { type: 'ageRatingDeclarations', id: decl.id, attributes: attrs } });
+  ok('leeftijd: ' + Object.keys(attrs).length + ' vragen op nee/geen');
 } catch (e) { fout('leeftijd', e); }
 
 // 3. Versie 1.0: teksten, copyright
