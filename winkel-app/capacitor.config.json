@@ -12,8 +12,15 @@
       "taalopniveau.nl",
       "topoopniveau.nl",
       "typenopniveau.nl"
-    ]
+    ],
+    "url": "https://op-niveau.nl/app/?winkel=1",
+    "errorPath": "offline.html"
   },
-  "ios": { "contentInset": "always", "scheme": "Op Niveau" },
-  "android": { "allowMixedContent": false }
+  "ios": {
+    "contentInset": "always",
+    "scheme": "Op Niveau"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
 }
