@@ -1,6 +1,5 @@
 // Maakt via de App Store Connect API een distributiecertificaat + App Store-profiel
-// en zet ze klaar op de Mac-runner. Logt geen geheimen. Trekt nooit iets in:
-// bij de limiet van Apple stopt het met een melding.
+// en zet ze klaar op de Mac-runner. Logt geen geheimen.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { execFileSync as run } from 'node:child_process';
@@ -27,8 +26,13 @@ run('openssl', ['genrsa', '-out', W + '/dist.key', '2048'], { stdio: 'ignore' })
 run('openssl', ['req', '-new', '-key', W + '/dist.key', '-out', W + '/dist.csr', '-subj', '/CN=Op Niveau CI/C=NL'], { stdio: 'ignore' });
 const csr = fs.readFileSync(W + '/dist.csr', 'utf8');
 
-// 2. Certificaat
-const cert = (await api('POST', '/v1/certificates', { data: { type: 'certificates', attributes: { certificateType: 'DISTRIBUTION', csrContent: csr } } })).data;
+// 2. Certificaat. Sander koos 7-12: bij elke upload het vorige distributiecertificaat
+// intrekken (de sleutel ervan bestaat niet meer; builds bij Apple merken daar niets van).
+for (const c of (await api('GET', '/v1/certificates?filter[certificateType]=DISTRIBUTION&limit=50')).data) {
+  await api('DELETE', '/v1/certificates/' + c.id);
+  console.log('vorig distributiecertificaat ingetrokken');
+}
+const cert =(await api('POST', '/v1/certificates', { data: { type: 'certificates', attributes: { certificateType: 'DISTRIBUTION', csrContent: csr } } })).data;
 fs.writeFileSync(W + '/dist.cer', Buffer.from(cert.attributes.certificateContent, 'base64'));
 console.log('✓ certificaat');
 
