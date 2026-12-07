@@ -16,7 +16,11 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>en</string>
+	<string>nl</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>nl</string>
+	</array>
 	<key>CFBundleDisplayName</key>
         <string>Op Niveau</string>
 	<key>CFBundleExecutable</key>
