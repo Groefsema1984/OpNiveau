@@ -18,5 +18,8 @@
 
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="android:background">@drawable/splash</item>
+        <!-- Android 12 en nieuwer: app-icoon op donkerblauw, daarna de opening van Op Niveau -->
+        <item name="windowSplashScreenBackground">#0C1D48</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
     </style>
 </resources>
