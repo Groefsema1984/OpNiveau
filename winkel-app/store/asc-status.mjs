@@ -36,3 +36,21 @@ const s = (await api('GET', '/v1/betaAppReviewSubmissions?filter[build]=' + b.ma
 for (const x of s) console.log('bètakeuring: ' + x.attributes.betaReviewState + ' (' + x.attributes.submittedDate + ')');
 const g = (await api('GET', '/v1/betaGroups?filter[app]=' + app.id)).data;
 for (const x of g) console.log('groep ' + x.attributes.name + ': link ' + (x.attributes.publicLinkEnabled ? x.attributes.publicLink : 'uit'));
+// Beschikbaarheid per land (contentStatuses laat zien waarom een land niet werkt)
+try {
+  const av = (await api('GET', '/v1/apps/' + app.id + '/appAvailabilityV2')).data;
+  console.log('nieuwe landen automatisch: ' + av.attributes?.availableInNewTerritories);
+  let url = '/v2/appAvailabilities/' + av.id + '/territoryAvailabilities?limit=200&include=territory', tel = {}, nl = [];
+  while (url) {
+    const j = await api('GET', url);
+    for (const t of j.data) {
+      const k = (t.attributes.available ? 'aan' : 'uit') + ' ' + (t.attributes.contentStatuses || []).join('+');
+      tel[k] = (tel[k] || 0) + 1;
+      const terr = t.relationships?.territory?.data?.id;
+      if (['NLD', 'BEL', 'USA', 'GBR'].includes(terr) || !terr) nl.push(terr + ' ' + JSON.stringify(t.attributes));
+    }
+    url = j.links?.next ? j.links.next.replace('https://api.appstoreconnect.apple.com', '') : null;
+  }
+  console.log('landen per status: ' + JSON.stringify(tel));
+  for (const x of nl.slice(0, 6)) console.log('  ' + x);
+} catch (e) { console.log('beschikbaarheid: ' + e.message); }
