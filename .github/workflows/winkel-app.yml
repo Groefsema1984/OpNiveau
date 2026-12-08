@@ -3,6 +3,8 @@ on:
   push:
     paths: ['winkel-app/**', '.github/workflows/winkel-app.yml']
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -27,6 +29,12 @@ jobs:
           ANDROID_KEYSTORE_WACHTWOORD: ${{ secrets.ANDROID_KEYSTORE_WACHTWOORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_WACHTWOORD: ${{ secrets.ANDROID_KEY_WACHTWOORD }}
+      - name: Bundel bewaren in de repo (alleen bij winkel-app/store/play-bundel-run.txt)
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[bundel]')
+        run: |
+          mkdir -p ../play-bundel && cp android/app/build/outputs/bundle/release/*.aab ../play-bundel/op-niveau-${{ github.run_number }}.aab
+          cd .. && git config user.name "github-actions" && git config user.email "github-actions@users.noreply.github.com"
+          git add play-bundel && git commit -m "Play-bundel ${{ github.run_number }}" && git push
       - uses: actions/upload-artifact@v4
         with:
           name: android
