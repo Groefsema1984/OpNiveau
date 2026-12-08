@@ -10,14 +10,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: { repository: Groefsema1984/doorsturen-op-niveau, ref: claude/project-thread-jfgxyj, path: bron }
+        with: { repository: Groefsema1984/doorsturen-op-niveau, ref: claude/project-thread-alvmdi, path: bron }
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - run: npm ci
       - run: BRON=../bron node scripts/maak-www.mjs && npx cap sync android
+      - name: Uploadsleutel Google Play (alleen als de secrets er zijn)
+        env: { KS: '${{ secrets.ANDROID_KEYSTORE_B64 }}' }
+        run: |
+          if [ -n "$KS" ]; then echo "$KS" | base64 -d > "$RUNNER_TEMP/upload.jks"; echo "ANDROID_KEYSTORE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"; echo "Ondertekend met uploadsleutel"; else echo "Geen uploadsleutel: aab is niet ondertekend"; fi
       - run: cd android && ./gradlew --no-daemon assembleDebug bundleRelease
+        env:
+          VERSIE_CODE: ${{ github.run_number }}
+          ANDROID_KEYSTORE_WACHTWOORD: ${{ secrets.ANDROID_KEYSTORE_WACHTWOORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_WACHTWOORD: ${{ secrets.ANDROID_KEY_WACHTWOORD }}
       - uses: actions/upload-artifact@v4
         with:
           name: android
@@ -30,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: { repository: Groefsema1984/doorsturen-op-niveau, ref: claude/project-thread-jfgxyj, path: bron }
+        with: { repository: Groefsema1984/doorsturen-op-niveau, ref: claude/project-thread-alvmdi, path: bron }
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: npm ci

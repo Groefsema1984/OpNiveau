@@ -13,7 +13,7 @@ android {
     defaultConfig {
         applicationId "nl.opniveau.app"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
+        versionCode((System.getenv("VERSIE_CODE") ?: "1").toInteger())
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -22,8 +22,20 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Uploadsleutel voor Google Play: alleen in de workflow, uit GitHub-secrets (nooit in de repo)
+    signingConfigs {
+        if (System.getenv("ANDROID_KEYSTORE")) {
+            upload {
+                storeFile file(System.getenv("ANDROID_KEYSTORE"))
+                storePassword System.getenv("ANDROID_KEYSTORE_WACHTWOORD")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword System.getenv("ANDROID_KEY_WACHTWOORD")
+            }
+        }
+    }
     buildTypes {
         release {
+            if (System.getenv("ANDROID_KEYSTORE")) signingConfig signingConfigs.upload
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: { repository: Groefsema1984/doorsturen-op-niveau, ref: claude/project-thread-jfgxyj, path: bron }
+        with: { repository: Groefsema1984/doorsturen-op-niveau, ref: claude/project-thread-alvmdi, path: bron }
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - name: Nieuwste Xcode kiezen (Apple eist iOS 26 SDK)
