@@ -1,16 +1,16 @@
 {
- "privacyUrl": "https://op-niveau.nl/privacy.html",
- "ondertitel": "Oefenen op je eigen niveau",
- "copyright": "2026 Op Niveau",
- "beschrijving": "Op Niveau is één app voor rekenen, taal, topografie en typen. Elk kind oefent op zijn eigen niveau, van groep 3 tot de middelbare school.\n\n• Eén startscherm met alle vakken: je niveau van 1 tot 12 en een cirkel per onderdeel.\n• Slimme Start: de app kiest wat je vandaag oefent. Eerst herhalen, dan nieuwe stof.\n• Uitleg bij elke fout, en de app onthoudt wat je nog moet herhalen.\n• Rekenen: getallen, verhoudingen, meten en verbanden.\n• Taal: lezen, woorden, spelling en zinnen.\n• Topo: Nederland, Europa en de wereld op een echte kaart.\n• Typen: blind leren typen, met niveautoetsen en diploma's.\n• Gratis: per vak één keer de instaptoets (bij Typen de eerste les) en specials zoals de kerstquiz, zonder account.\n\nDe vakken gebruik je met een account van Op Niveau. Heeft je ouder of verzorger een account? Koppel dit apparaat dan met de koppellink of koppelcode. Alle gekoppelde vakken gaan in één keer open.\n\nVeilig en rustig: geen advertenties, geen tracking, geen chat. Je kind heeft geen e-mailadres of wachtwoord nodig. We bewaren geen echte namen.\n\nGemaakt door een docent. © Op Niveau.",
- "trefwoorden": "rekenen,taal,topografie,typen,spelling,tafels,basisschool,oefenen,huiswerk,kerstquiz",
- "promotietekst": "Nieuw: de gratis kerstquiz. Tien vragen, je kerstniveau van 1 tot 12, en daarna train je het omhoog. Zonder account.",
- "supportUrl": "https://op-niveau.nl/contact.html",
- "marketingUrl": "https://op-niveau.nl/",
- "review": {
-  "voornaam": "Sander",
-  "achternaam": "Groefsema",
-  "email": "info@op-niveau.nl",
-  "notitie": "Op Niveau is a free learning app for children (Dutch primary and secondary school). It is free to download and contains free content without any account:\n- the Christmas quiz on the home screen, fully playable;\n- a free placement test in Maths (Rekenen), Language (Taal) and Topography (Topo), once per subject per device, which shows the child's level (1-12);\n- a free first typing lesson in Typing (Typen).\n\nParents who already have an Op Niveau account (created outside the app) can link a subject to this device with a link code. The app contains no purchases, no prices and no links or calls to action to buy anything. It does not collect names, e-mail addresses or other personal data of children; progress is stored anonymously.\n\nTo review the linked subjects: tap a subject, tap \"Ik heb een koppelcode\" and enter the code for that subject (each code is valid for 7 days and can be used once):\n- Rekenen: (code)\n- Taal: (code)\n- Topo: (code)\n- Typen: (code)\n\nContact: info@op-niveau.nl"
- }
+  "privacyUrl": "https://op-niveau.nl/privacy.html",
+  "ondertitel": "Oefenen op je eigen niveau",
+  "copyright": "2026 Op Niveau",
+  "beschrijving": "Op Niveau is één app voor rekenen, taal, begrijpend lezen, Engels, topografie en typen. Elk kind oefent op zijn eigen niveau, van groep 3 tot de middelbare school.\n\n• Eén startscherm met alle vakken: je niveau van 1 tot 12 en een cirkel per onderdeel.\n• Slimme Start: de app kiest wat je vandaag oefent. Eerst herhalen, dan nieuwe stof.\n• Uitleg bij elke fout, en de app onthoudt wat je nog moet herhalen.\n• Rekenen: getallen, verhoudingen, meten en verbanden.\n• Taal: lezen, woorden, spelling en zinnen.\n• Begrijpend lezen: korte teksten per groep, met vragen die je leren hoe je een tekst aanpakt. Voor groep 3 en 4 wordt de tekst voorgelezen.\n• Engels: luisteren, woorden, lezen, grammatica en spreken, met een Britse voorleesstem.\n• Topo: Nederland, Europa en de wereld op een echte kaart.\n• Typen: blind leren typen, met niveautoetsen en diploma's.\n• Gratis: per vak één keer de instaptoets (bij Typen de eerste les) en specials zoals de kerstquiz, zonder account.\n\nDe vakken gebruik je met een account van Op Niveau. Heeft je ouder of verzorger een account? Koppel dit apparaat dan met de koppellink of koppelcode. Alle gekoppelde vakken gaan in één keer open.\n\nVeilig en rustig: geen advertenties, geen aankopen in de app, geen tracking en geen chat. Je kind heeft geen e-mailadres of wachtwoord nodig. We bewaren geen echte namen.\n\nGemaakt door een docent. © Op Niveau.",
+  "trefwoorden": "rekenen,taal,begrijpend lezen,engels,topografie,typen,spelling,tafels,basisschool,huiswerk",
+  "promotietekst": "Nieuw: de gratis kerstquiz. Tien vragen, je kerstniveau van 1 tot 12, en daarna train je het omhoog. Zonder account.",
+  "supportUrl": "https://op-niveau.nl/contact.html",
+  "marketingUrl": "https://op-niveau.nl/",
+  "review": {
+    "voornaam": "Sander",
+    "achternaam": "Groefsema",
+    "email": "info@op-niveau.nl",
+    "notitie": "Op Niveau is a free learning app for children (Dutch primary and secondary school). It is free to download and contains free content without any account:\n- the Christmas quiz on the home screen, fully playable;\n- a free placement test in Maths (Rekenen), Language (Taal) and Topography (Topo), once per subject per device, which shows the child's level (1-12);\n- a free first typing lesson in Typing (Typen).\n\nParents who already have an Op Niveau account (created outside the app) can link a subject to this device with a link code. The app contains no purchases, no prices and no links or calls to action to buy anything. It does not collect names, e-mail addresses or other personal data of children; progress is stored anonymously.\n\nTo review the linked subjects: tap a subject, tap \"Ik heb een koppelcode\" and enter the code for that subject (each code is valid for 7 days and can be used once):\n- Rekenen: (code)\n- Taal: (code)\n- Topo: (code)\n- Typen: (code)\n\nContact: info@op-niveau.nl"
+  }
 }
