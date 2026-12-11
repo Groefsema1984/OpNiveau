@@ -33,7 +33,7 @@ const fout = (s, e) => { console.log('✗ ' + s + ': ' + e.message); process.exi
 
 const app = (await api('GET', '/v1/apps?filter[bundleId]=' + BUNDLE)).data[0];
 ok('app ' + app.id);
-const LOC = 'nl-NL', GROEP = 'Familie en vrienden', BOUW = process.env.BOUW || '8';
+const LOC = 'nl-NL', GROEP = 'Familie en vrienden', BOUW = process.env.BOUW || (String(await import('node:fs').then(f => f.readFileSync(new URL('./testflight-run.txt', import.meta.url), 'utf8'))).match(/bouw\s+(\d+)/i) || [0, '8'])[1];
 const WAT = 'Speel een paar minuten: de kerstquiz op het startscherm, een gratis instaptoets bij een vak, en als je een koppelcode hebt een vak koppelen. Klopt er iets niet? Maak een schermafbeelding en stuur die als feedback.';
 
 // 1. Testinformatie (taal, feedbackadres, beschrijving)
@@ -74,14 +74,19 @@ try {
 } catch (e) { fout('build', e); }
 
 // 4. Externe groep met openbare link
-let groep = null;
+let groep = null, gs = [];
 try {
-  const gs = (await api('GET', '/v1/apps/' + app.id + '/betaGroups')).data;
+  gs = (await api('GET', '/v1/apps/' + app.id + '/betaGroups')).data;
   groep = gs.find(g => g.attributes.name === GROEP);
   if (!groep) groep = (await api('POST', '/v1/betaGroups', { data: { type: 'betaGroups', attributes: { name: GROEP, publicLinkEnabled: true, publicLinkLimitEnabled: true, publicLinkLimit: 30, feedbackEnabled: true }, relationships: { app: { data: { type: 'apps', id: app.id } } } } })).data;
   else if (!groep.attributes.publicLinkEnabled) groep = (await api('PATCH', '/v1/betaGroups/' + groep.id, { data: { type: 'betaGroups', id: groep.id, attributes: { publicLinkEnabled: true, publicLinkLimitEnabled: true, publicLinkLimit: 30 } } })).data;
   ok('groep "' + GROEP + '"');
   if (build) { await api('POST', '/v1/betaGroups/' + groep.id + '/relationships/builds', { data: [{ type: 'builds', id: build.id }] }); ok('build in groep'); }
+  // Ook in de interne groep(en), zodat interne testers meteen de nieuwe build krijgen
+  for (const g of gs.filter(g => g.attributes.isInternalGroup)) {
+    try { await api('POST', '/v1/betaGroups/' + g.id + '/relationships/builds', { data: [{ type: 'builds', id: build.id }] }); ok('build in interne groep "' + g.attributes.name + '"'); }
+    catch (e) { ok('interne groep "' + g.attributes.name + '": ' + (e.message || e).slice(0, 120)); }
+  }
 } catch (e) { fout('groep', e); }
 
 // 5. Insturen voor bètakeuring
