@@ -1,0 +1,20 @@
+name: Winkel-app nieuwe versie indienen
+# Start: nummer in winkel-app/store/indienen-run.txt ophogen. Staat er ook "insturen" in, dan gaat de versie naar de keuring.
+on:
+  push:
+    paths: ['winkel-app/store/indienen-run.txt']
+  workflow_dispatch:
+jobs:
+  indienen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: |
+          if grep -q insturen winkel-app/store/indienen-run.txt; then export INDIENEN=1; fi
+          node winkel-app/store/asc-indienen.mjs
+        env:
+          ASC_KEY: ${{ secrets.APPLE_API_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          ASC_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
