@@ -10,7 +10,12 @@
       "rekenenopniveau.nl",
       "taal-op-niveau.nl",
       "topoopniveau.nl",
-      "typenopniveau.nl"
+      "typenopniveau.nl",
+      "engelsopniveau.nl",
+      "geschiedenisopniveau.nl",
+      "natuurentechniekopniveau.nl",
+      "verkeeropniveau.nl",
+      "burgerschapopniveau.nl"
     ],
     "url": "https://op-niveau.nl/app/?winkel=1",
     "errorPath": "offline.html"
