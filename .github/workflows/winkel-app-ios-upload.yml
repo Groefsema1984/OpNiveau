@@ -90,8 +90,29 @@ jobs:
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/export" | tail -40
           ls -la "$RUNNER_TEMP/export"
-          # controle: staan de directe links (associated-domains) in de ondertekende app?
-          ( cd "$RUNNER_TEMP" && rm -rf ipa && mkdir ipa && cd ipa && unzip -q "$(ls "$RUNNER_TEMP"/export/*.ipa | head -1)" && codesign -d --entitlements - Payload/App.app 2>/dev/null | grep -a -A3 "associated-domains" ) || echo "LET OP: geen associated-domains in de app"
+          # Het archief is zonder ondertekening gemaakt, dus de export neemt App.entitlements niet mee.
+          # Daarom ondertekenen we App.app hier opnieuw met de juiste rechten (directe links applinks:op-niveau.nl).
+          IPA="$(ls "$RUNNER_TEMP"/export/*.ipa | head -1)"
+          rm -rf "$RUNNER_TEMP/ipa" && mkdir "$RUNNER_TEMP/ipa" && ( cd "$RUNNER_TEMP/ipa" && unzip -q "$IPA" )
+          APPD="$RUNNER_TEMP/ipa/Payload/App.app"
+          ENT="$RUNNER_TEMP/rechten.plist"
+          cat > "$ENT" <<ENTPL
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>application-identifier</key><string>$TEAM.nl.opniveau.app</string>
+            <key>com.apple.developer.team-identifier</key><string>$TEAM</string>
+            <key>get-task-allow</key><false/>
+            <key>beta-reports-active</key><true/>
+            <key>com.apple.developer.associated-domains</key><array><string>applinks:op-niveau.nl</string></array>
+          </dict></plist>
+          ENTPL
+          cp "$PROF" "$APPD/embedded.mobileprovision"
+          ID=$(security find-identity -v -p codesigning "$RUNNER_TEMP/ci.keychain-db" | grep -o '[0-9A-F]\{40\}' | head -1)
+          codesign -f -s "$ID" --keychain "$RUNNER_TEMP/ci.keychain-db" --entitlements "$ENT" "$APPD"
+          codesign -d --entitlements - "$APPD" 2>/dev/null | grep -a -c "applinks:op-niveau.nl" || { echo "FOUT: directe links ontbreken nog"; exit 1; }
+          codesign --verify --deep --strict "$APPD" && echo "✓ handtekening klopt, directe links staan erin"
+          ( cd "$RUNNER_TEMP/ipa" && rm -f "$IPA" && zip -qry "$IPA" Payload $(ls | grep -v Payload) )
           xcrun altool --upload-app -f "$(ls "$RUNNER_TEMP"/export/*.ipa | head -1)" -t ios \
             --apiKey '${{ secrets.APPLE_API_KEY_ID }}' --apiIssuer '${{ secrets.APPLE_API_ISSUER }}'
       - name: Sleutel opruimen
