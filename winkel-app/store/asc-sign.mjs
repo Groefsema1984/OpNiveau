@@ -38,6 +38,10 @@ console.log('✓ certificaat');
 
 // 3. Profiel (eigen CI-profiel met dezelfde naam wordt vervangen)
 const bid = (await api('GET', '/v1/bundleIds?filter[identifier]=' + BUNDLE)).data.find(b => b.attributes.identifier === BUNDLE);
+// Directe links (applinks:op-niveau.nl) vragen de mogelijkheid "Associated Domains" op het app-ID, anders weigert het profiel ze.
+{ const caps = (await api('GET', '/v1/bundleIds/' + bid.id + '/bundleIdCapabilities')).data.map(c => c.attributes.capabilityType);
+  if (!caps.includes('ASSOCIATED_DOMAINS')) { await api('POST', '/v1/bundleIdCapabilities', { data: { type: 'bundleIdCapabilities', attributes: { capabilityType: 'ASSOCIATED_DOMAINS' }, relationships: { bundleId: { data: { type: 'bundleIds', id: bid.id } } } } }); console.log('✓ mogelijkheid Associated Domains aangezet'); }
+  else console.log('✓ Associated Domains staat al aan'); }
 for (const p of (await api('GET', '/v1/profiles?filter[name]=' + encodeURIComponent(PROFIEL))).data) await api('DELETE', '/v1/profiles/' + p.id);
 const prof = (await api('POST', '/v1/profiles', { data: { type: 'profiles', attributes: { name: PROFIEL, profileType: 'IOS_APP_STORE' },
   relationships: { bundleId: { data: { type: 'bundleIds', id: bid.id } }, certificates: { data: [{ type: 'certificates', id: cert.id }] } } } })).data;

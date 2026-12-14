@@ -90,6 +90,8 @@ jobs:
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/export" | tail -40
           ls -la "$RUNNER_TEMP/export"
+          # controle: staan de directe links (associated-domains) in de ondertekende app?
+          ( cd "$RUNNER_TEMP" && rm -rf ipa && mkdir ipa && cd ipa && unzip -q "$(ls "$RUNNER_TEMP"/export/*.ipa | head -1)" && codesign -d --entitlements - Payload/App.app 2>/dev/null | grep -a -A3 "associated-domains" ) || echo "LET OP: geen associated-domains in de app"
           xcrun altool --upload-app -f "$(ls "$RUNNER_TEMP"/export/*.ipa | head -1)" -t ios \
             --apiKey '${{ secrets.APPLE_API_KEY_ID }}' --apiIssuer '${{ secrets.APPLE_API_ISSUER }}'
       - name: Sleutel opruimen

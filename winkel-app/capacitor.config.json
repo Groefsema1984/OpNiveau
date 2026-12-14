@@ -2,7 +2,7 @@
   "appId": "nl.opniveau.app",
   "appName": "Op Niveau",
   "webDir": "www",
-  "appendUserAgent": "OpNiveauApp",
+  "appendUserAgent": "OpNiveauApp OpNiveauScan",
   "backgroundColor": "#0C1D48",
   "server": {
     "allowNavigation": [
