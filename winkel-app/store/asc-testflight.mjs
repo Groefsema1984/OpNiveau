@@ -34,7 +34,7 @@ const fout = (s, e) => { console.log('✗ ' + s + ': ' + e.message); process.exi
 const app = (await api('GET', '/v1/apps?filter[bundleId]=' + BUNDLE)).data[0];
 ok('app ' + app.id);
 const LOC = 'nl-NL', GROEP = 'Familie en vrienden', BOUW = process.env.BOUW || (String(await import('node:fs').then(f => f.readFileSync(new URL('./testflight-run.txt', import.meta.url), 'utf8'))).match(/bouw\s+(\d+)/i) || [0, '8'])[1];
-const WAT = 'Speel een paar minuten: de kerstquiz op het startscherm, een gratis instaptoets bij een vak, en als je een koppelcode hebt een vak koppelen. Klopt er iets niet? Maak een schermafbeelding en stuur die als feedback.';
+const WAT = 'Nieuw in 1.2: tik in WhatsApp op een koppellink van je ouder, dan opent meteen deze app. Of tik op Koppelen en scan de QR-code met de camera. Klopt er iets niet? Maak een schermafbeelding en stuur die als feedback.';
 
 // 1. Testinformatie (taal, feedbackadres, beschrijving)
 try {
