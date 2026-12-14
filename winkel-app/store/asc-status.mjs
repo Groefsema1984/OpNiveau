@@ -54,3 +54,13 @@ try {
   console.log('landen per status: ' + JSON.stringify(tel));
   for (const x of nl.slice(0, 6)) console.log('  ' + x);
 } catch (e) { console.log('beschikbaarheid: ' + e.message); }
+// Team ID (openbaar, staat in elke ondertekende app) uit het profiel van de CI: nodig voor apple-app-site-association.
+try {
+  const p = (await api('GET', '/v1/profiles?filter[name]=' + encodeURIComponent('OpNiveau CI App Store'))).data[0];
+  const raw = p ? Buffer.from(p.attributes.profileContent, 'base64').toString('latin1') : '';
+  const m = /<key>TeamIdentifier<\/key>\s*<array>\s*<string>([A-Z0-9]{10})<\/string>/.exec(raw);
+  console.log('Team ID: ' + (m ? m[1] : 'niet gevonden'));
+  const bid = (await api('GET', '/v1/bundleIds?filter[identifier]=' + BUNDLE)).data.find(b => b.attributes.identifier === BUNDLE);
+  const caps = (await api('GET', '/v1/bundleIds/' + bid.id + '/bundleIdCapabilities')).data.map(c => c.attributes.capabilityType);
+  console.log('mogelijkheden app-ID: ' + (caps.join(', ') || 'geen'));
+} catch (e) { console.log('Team ID: ' + e.message); }
