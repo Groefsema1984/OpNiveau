@@ -58,13 +58,13 @@ try {
   ok('ondertitel: ' + T.ondertitel_volgende);
 } catch (e) { fout('ondertitel', e); }
 
-// keurdersnotitie: overnemen van de vorige versie (codes staan alleen in App Store Connect), met een regel over wat nieuw is
+// keurdersnotitie: nieuwe tekst (1.2: één code voor alle vakken); de code zelf vult Sander in App Store Connect in, nooit in deze openbare repo
 try {
   let oud = null, det = null;
   try { oud = (await api('GET', '/v1/appStoreVersions/' + vorige.id + '/appStoreReviewDetail')).data; } catch {}
   try { det = (await api('GET', '/v1/appStoreVersions/' + v.id + '/appStoreReviewDetail')).data; } catch {}
   const a = oud ? oud.attributes : {};
-  const notes = (det && det.attributes.notes) ? det.attributes.notes : (T.review.notitie_extra + '\n\n' + (a.notes || T.review.notitie));
+  const notes = (det && det.attributes.notes) ? det.attributes.notes : (T.review.notitie_extra + '\n\n' + T.review.notitie);
   const attrs = { contactFirstName: a.contactFirstName || T.review.voornaam, contactLastName: a.contactLastName || T.review.achternaam, contactEmail: a.contactEmail || T.review.email, contactPhone: a.contactPhone || undefined, demoAccountRequired: false, notes };
   if (det) await api('PATCH', '/v1/appStoreReviewDetails/' + det.id, { data: { type: 'appStoreReviewDetails', id: det.id, attributes: attrs } });
   else await api('POST', '/v1/appStoreReviewDetails', { data: { type: 'appStoreReviewDetails', attributes: attrs, relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: v.id } } } } });
@@ -89,7 +89,9 @@ try {
 
 // insturen
 if (process.env.INDIENEN === '1') {
+  let rd = null; try { rd = (await api('GET', '/v1/appStoreVersions/' + v.id + '/appStoreReviewDetail')).data; } catch {}
   if (!build) fout('insturen', new Error('geen build'));
+  else if (!rd || /\(code\)/.test(rd.attributes.notes || '')) fout('insturen', new Error('keurderscode staat nog niet in de notitie (vul hem in App Store Connect in)'));
   else try {
     const open = (await api('GET', '/v1/reviewSubmissions?filter[app]=' + app.id + '&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW')).data[0];
     const sub = open || (await api('POST', '/v1/reviewSubmissions', { data: { type: 'reviewSubmissions', attributes: { platform: 'IOS' }, relationships: { app: { data: { type: 'apps', id: app.id } } } } })).data;
