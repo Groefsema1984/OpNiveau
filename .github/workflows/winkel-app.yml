@@ -54,7 +54,8 @@ jobs:
       - run: BRON=../bron node scripts/maak-www.mjs && npx cap sync ios
       - run: xcodebuild -version
       - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -40; test ${PIPESTATUS[0]} -eq 0
-      - name: Geen SwiftUICore (iPad-app op Mac met macOS 14 crasht anders)
+      - name: Geen SwiftUICore in de app-code (iPad-app op Mac met macOS 14 crasht anders)
         run: |
-          B=$(find build/Build/Products -name App -type f -path '*App.app/App' | head -1); otool -L "$B"
-          if otool -L "$B" | grep -q SwiftUICore; then echo "FOUT: app koppelt SwiftUICore"; exit 1; fi
+          D=$(find build/Build/Products -path '*App.app/*' \( -name App -o -name App.debug.dylib \) -type f)
+          for f in $D; do otool -L "$f"; done
+          if for f in $D; do otool -L "$f"; done | grep -q SwiftUICore; then echo "FOUT: app koppelt SwiftUICore"; exit 1; fi

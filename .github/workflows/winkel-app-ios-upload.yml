@@ -111,6 +111,9 @@ jobs:
           ID=$(security find-identity -v -p codesigning "$RUNNER_TEMP/ci.keychain-db" | grep -o '[0-9A-F]\{40\}' | head -1)
           codesign -f -s "$ID" --keychain "$RUNNER_TEMP/ci.keychain-db" --entitlements "$ENT" "$APPD"
           codesign -d --entitlements - "$APPD" 2>/dev/null | grep -a -c "applinks:op-niveau.nl" || { echo "FOUT: directe links ontbreken nog"; exit 1; }
+          # iPad-app op Mac met macOS 14 crasht als de app SwiftUICore koppelt (Xcode 26 + SwiftUI)
+          otool -L "$APPD/App"
+          if otool -L "$APPD/App" | grep -q SwiftUICore; then echo "FOUT: app koppelt SwiftUICore"; exit 1; fi
           codesign --verify --deep --strict "$APPD" && echo "✓ handtekening klopt, directe links staan erin"
           ( cd "$RUNNER_TEMP/ipa" && rm -f "$IPA" && zip -qry "$IPA" Payload $(ls | grep -v Payload) )
           xcrun altool --upload-app -f "$(ls "$RUNNER_TEMP"/export/*.ipa | head -1)" -t ios \
