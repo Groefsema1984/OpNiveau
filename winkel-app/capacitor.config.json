@@ -15,7 +15,8 @@
       "geschiedenisopniveau.nl",
       "natuurentechniekopniveau.nl",
       "verkeeropniveau.nl",
-      "burgerschapopniveau.nl"
+      "burgerschapopniveau.nl",
+      "digitaalopniveau.nl"
     ],
     "url": "https://op-niveau.nl/app/?winkel=1",
     "errorPath": "offline.html"
