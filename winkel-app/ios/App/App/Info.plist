@@ -46,6 +46,10 @@
 	</dict>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Bij Engels kun je jezelf opnemen en hardop spreken. Dat gebeurt alleen als je zelf op de microfoonknop tikt.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Bij Engels luistert de app naar wat je hardop zegt, zodat je kunt oefenen met spreken.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Met de camera scan je de QR-code van je ouder. Zo koppel je je vakken.</string>
 	<key>UIRequiredDeviceCapabilities</key>
