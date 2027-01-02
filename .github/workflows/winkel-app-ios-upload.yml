@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 jobs:
   ios:
-    runs-on: macos-15-intel
+    runs-on: macos-26   # Apple silicon: Xcode 27 (iOS 27-SDK, eis vanaf april 2027) draait niet op Intel (tweede kwaliteitscontrole)
     defaults: { run: { working-directory: winkel-app } }
     steps:
       - uses: actions/checkout@v4
